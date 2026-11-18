@@ -19,13 +19,24 @@ class Action(input: String):
       case "go"        => Some(actor.go(this.modifiers))
       case "rest"      => Some(actor.rest())
       case "quit"      => Some(actor.quit())
-      case "xyzzy"     => Some("The grue tastes yummy.")
+      case "ååå"       => Some("The å tastes yummy.")
       case "get"       => Some(actor.get(modifiers))
       case "drop"      => Some(actor.drop(modifiers))
       case "inventory" => Some(actor.inventory)
       case "examine"   => Some(actor.examine(modifiers))
+      case "speak"     => Some(actor.puhu(modifiers))
+
+      case "mene"      => Some(actor.go(this.modifiers))
+      case "lepää"     => Some(actor.rest())
+      case "lopeta"    => Some(actor.quit())
+      case "ota"       => Some(actor.get(modifiers))
+      case "pudota"    => Some(actor.drop(modifiers))
+      case "tavaraluettelo" => Some(actor.inventory) //Ei saa samaa rivii :(
+      case "tutki"     => Some(actor.examine(modifiers))
       case "puhu"      => Some(actor.puhu(modifiers))
+
       case other       => None
+
 
   /** Returns a textual description of the action object, for debugging purposes. */
   override def toString = s"$verb (modifiers: $modifiers)"
