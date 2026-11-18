@@ -74,6 +74,9 @@ class Player(startingArea: Area):
   def has(itemName: String): Boolean =
     items.contains(itemName)
 
+  def puhu(hahmoNimi: String) =
+    ??? //hahmo.alotusDia //if huone.contains(hahmoNimi) -> ota hahmo ja käske sen alotusDia
+
   /** Returns a brief description of the player’s state, for debugging purposes. */
   override def toString = "Now at: " + this.location.name
 

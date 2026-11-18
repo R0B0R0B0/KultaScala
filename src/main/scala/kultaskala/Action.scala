@@ -24,6 +24,7 @@ class Action(input: String):
       case "drop"      => Some(actor.drop(modifiers))
       case "inventory" => Some(actor.inventory)
       case "examine"   => Some(actor.examine(modifiers))
+      case "puhu"      => Some(actor.puhu(modifiers))
       case other       => None
 
   /** Returns a textual description of the action object, for debugging purposes. */
