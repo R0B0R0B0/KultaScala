@@ -1,5 +1,5 @@
 package kultaskala
 
-class Character(name: String):
+class Character(name: String, banaani: String):
 
   override def toString = name
