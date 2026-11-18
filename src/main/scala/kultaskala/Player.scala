@@ -7,13 +7,16 @@ import scala.collection.mutable.Map
   *
   * A player object’s state is mutable: the player’s location and possessions can change,
   * for instance.
-  *
-  * @param startingArea  the player’s initial location */
-class Player(startingArea: Area):
+  */
+class Player:
 
-  private var currentLocation = startingArea        // gatherer: changes in relation to the previous location
+  private var currentLocation = EmptyDoor.area      // gatherer: changes in relation to the previous location
   private var quitCommandGiven = false              // one-way flag
   private val items = Map[String, Item]()
+  private val keys = Vector[Key]()
+
+  def setStartingArea(startingArea: Area) : Unit =
+    currentLocation = startingArea
 
   /** Determines if the player has indicated a desire to quit the game. */
   def hasQuit = this.quitCommandGiven
@@ -58,7 +61,7 @@ class Player(startingArea: Area):
       "If you want to examine something, you need to pick it up first."
 
   def get(itemName: String) : String =
-    if location.contains(itemName) then
+    if location.containsItem(itemName) then
       items.addOne(itemName -> location.removeItem(itemName)
         .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
       "You pick up the " + itemName
@@ -82,3 +85,13 @@ class Player(startingArea: Area):
 
 end Player
 
+object Player:
+
+  private val player = new Player
+
+  def hasKey(key: Key) : Boolean = player.keys.contains(key)
+
+  //Should only be called once.
+  def getPlayer(startingPosition: Area) : Player =
+    player.setStartingArea(startingPosition)
+    player

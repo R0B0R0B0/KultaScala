@@ -20,19 +20,35 @@ class Adventure:
   private val tangle      = Area("Tangle of Bushes", "You are in a dense tangle of bushes. It's hard to see exactly where you're going.")
   private val home        = Area("Home", "Home sweet home! Now the only thing you need is a working remote control.")
   private val destination = home
+  
+  
+  
+  //Ok eli tämä saattaa olla hyödyllinen tai saattaa vain tehdä vaikeammaksi lukea.
+  // Ideana olisi, että tekee annetuista ovista vain sen huonelistan, missä on edessä
+  // suunta ja toisena ovi. Tämän pitäisi tehdä siten, että myötäpäivään ja aloittaa ensimmmäisestä
+  // eli
+  // 1. North
+  // 2. East
+  // 3. South
+  // 4. West
+  // I
+  private def makeDoorsList(doors: Vector[Door]) : Vector[(String, Door)] =
+     val directions : Vector[String] = Vector("north","east","south","west")
+     directions.zip(doors).filter((a,b) => b != EmptyDoor)
 
-  middle     .setNeighbors(Vector("north" -> northForest, "east" -> tangle, "south" -> southForest, "west" -> clearing   ))
-  northForest.setNeighbors(Vector(                        "east" -> tangle, "south" -> middle,      "west" -> clearing   ))
-  southForest.setNeighbors(Vector("north" -> middle,      "east" -> tangle, "south" -> southForest, "west" -> clearing   ))
-  clearing   .setNeighbors(Vector("north" -> northForest, "east" -> middle, "south" -> southForest, "west" -> northForest))
-  tangle     .setNeighbors(Vector("north" -> northForest, "east" -> home,   "south" -> southForest, "west" -> northForest))
-  home       .setNeighbors(Vector(                                                                  "west" -> tangle     ))
+  //middle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(tangle), "south" -> Door(southForest), "west" -> Door(clearing)   ))
+  middle     .setDoors(makeDoorsList(Vector(Door(northForest),Door(tangle),Door(southForest),Door(clearing))))
+  northForest.setDoors(Vector(                              "east" -> Door(tangle), "south" -> Door(middle),      "west" -> Door(clearing)   ))
+  southForest.setDoors(Vector("north" -> Door(middle),      "east" -> Door(tangle), "south" -> Door(southForest), "west" -> Door(clearing)   ))
+  clearing   .setDoors(Vector("north" -> Door(northForest), "east" -> Door(middle), "south" -> Door(southForest), "west" -> Door(northForest)))
+  tangle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(home),   "south" -> Door(southForest), "west" -> Door(northForest)))
+  home       .setDoors(Vector(                                                                                    "west" -> Door(tangle)     ))
 
   clearing.addItem(Item("battery", "It's a small battery cell. Looks new."))
   southForest.addItem(Item("remote", "It's the remote control for your TV.\nWhat it is doing in the forest, you have no idea.\nProblem is, there's no battery."))
 
   /** The character that the player controls in the game. */
-  val player = Player(middle)
+  val player = Player.getPlayer(middle)
 
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0
@@ -72,4 +88,6 @@ class Adventure:
     outcomeReport.getOrElse(s"""Unknown command: "$command".""")
 
 end Adventure
+
+val EmptyDoor = Door(Area("tyhjyys", "Sinun ei pitäisi olla täällä"))
 
