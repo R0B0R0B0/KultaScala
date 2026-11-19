@@ -64,7 +64,7 @@ class Adventure:
 
   // vois olla hienompii nää
 
-  koti.addCharacter(new Character("KultaScala", "Se tyyppi jota etitää", Tyhja("Ai moi")))
+  koti.addCharacter(GameCharacter("KultaScala", "Se tyyppi jota etitää", Tyhja("Ai moi")))
   //en tiiä mikä ongelma
   //nää pitää laittaa liikkumaan jossain muualla mut nii se toimii tos itemeiski
 
@@ -74,7 +74,7 @@ class Adventure:
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0
   /** The maximum number of turns that this adventure game allows before time runs out. */
-  val timeLimit = 40
+  val timeLimit = 80
 
 
   /** Determines if the adventure is complete, that is, if the player has won. */
@@ -110,5 +110,5 @@ class Adventure:
 
 end Adventure
 
-val EmptyDoor = Door(Area("tyhjyys", "Sinun ei pitäisi olla täällä"))
+
 
