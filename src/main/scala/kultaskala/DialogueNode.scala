@@ -1,7 +1,6 @@
 package kultaskala
 
-trait DialogueNode(sisalto: String):
+sealed trait DialogueNode(val sisalto: String):
   override def toString = sisalto
 
-class Tyhja(val sisalto: String) extends DialogueNode(sisalto)
-
+class Tyhja(sisalto: String) extends DialogueNode(sisalto)

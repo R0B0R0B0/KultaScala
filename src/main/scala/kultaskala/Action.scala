@@ -31,11 +31,12 @@ class Action(input: String):
       case "lopeta"    => Some(actor.quit())
       case "ota"       => Some(actor.get(modifiers))
       case "pudota"    => Some(actor.drop(modifiers))
-      case "tavaraluettelo" => Some(actor.inventory) //Ei saa samaa rivii :(
+      case "tavaraluettelo" => Some(actor.inventory) //voisko olla tavarat (lyhyempi kirjottaa)? Ei mahu rivii :(
       case "tutki"     => Some(actor.examine(modifiers))
       case "puhu"      => Some(actor.puhu(modifiers))
 
       case other       => None
+  end execute
 
 
   /** Returns a textual description of the action object, for debugging purposes. */

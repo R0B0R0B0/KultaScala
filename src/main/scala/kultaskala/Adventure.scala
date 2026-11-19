@@ -11,18 +11,24 @@ package kultaskala
 class Adventure:
 
   /** the name of the game */
-  val title = "A Forest Adventure"
+  val title = "??? KultaScala seikkailu"
 
   private val middle      = Area("Forest", "You are somewhere in the forest. There are a lot of trees here.\nBirds are singing.")
   private val northForest = Area("Forest", "You are somewhere in the forest. A tangle of bushes blocks further passage north.\nBirds are singing.")
   private val southForest = Area("Forest", "The forest just goes on and on.")
   private val clearing    = Area("Forest Clearing", "You are at a small clearing in the middle of the forest.\nNearly invisible, twisted paths lead in many directions.")
   private val tangle      = Area("Tangle of Bushes", "You are in a dense tangle of bushes. It's hard to see exactly where you're going.")
-  private val home        = Area("Home", "Home sweet home! Now the only thing you need is a working remote control.")
-  private val destination = home
-  
-  
-  
+  private val koti        = Area("Koti", "Koti kullan kallis. Enää puuttuu KultaScala.")
+  private val destination = koti
+
+  private val scalepa     = Area("Scalepa", "Olet lähikaupassasi. Täällä näyttäisi olevan kaikenlaista tavaraa.")
+  private val piha        = Area("Piha", "Olet kotipihallasi. ...")
+  private val parveke     = Area("Parveke", "Olet naapurisi parvekkeella. Taivaanrannassa näyttäisi siintävän jotain.")
+  private val keittio     = Area("Keittiö", "Olet naapurisi keittiössä. ...")
+  private val olohuone    = Area("Olohuone", "Olet naapurisi olohuoneessa. ...")
+  private val lammikko    = Area("Lammikko", "Olet lammikon äärellä. ...") //mahd jotain KultaScalasta
+  private val labyrintti  = Area("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
+
   //Ok eli tämä saattaa olla hyödyllinen tai saattaa vain tehdä vaikeammaksi lukea.
   // Ideana olisi, että tekee annetuista ovista vain sen huonelistan, missä on edessä
   // suunta ja toisena ovi. Tämän pitäisi tehdä siten, että myötäpäivään ja aloittaa ensimmmäisestä
@@ -41,11 +47,26 @@ class Adventure:
   northForest.setDoors(Vector(                              "east" -> Door(tangle), "south" -> Door(middle),      "west" -> Door(clearing)   ))
   southForest.setDoors(Vector("north" -> Door(middle),      "east" -> Door(tangle), "south" -> Door(southForest), "west" -> Door(clearing)   ))
   clearing   .setDoors(Vector("north" -> Door(northForest), "east" -> Door(middle), "south" -> Door(southForest), "west" -> Door(northForest)))
-  tangle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(home),   "south" -> Door(southForest), "west" -> Door(northForest)))
-  home       .setDoors(Vector(                                                                                    "west" -> Door(tangle)     ))
+  tangle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(koti),   "south" -> Door(southForest), "west" -> Door(northForest)))
+  koti       .setDoors(Vector(                                                                                    "west" -> Door(tangle)     ))
 
-  clearing.addItem(Item("battery", "It's a small battery cell. Looks new."))
-  southForest.addItem(Item("remote", "It's the remote control for your TV.\nWhat it is doing in the forest, you have no idea.\nProblem is, there's no battery."))
+  clearing.addItem(Item("Scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
+  southForest.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
+  koti.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
+  koti.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
+  koti.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
+  koti.addItem(Item("Scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
+  koti.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
+  koti.addItem(Item("Avaimen osan 1", "Kerää kaikki osat ja yhdistä ne."))
+  koti.addItem(Item("Avaimen osan 2", "Kerää kaikki osat ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
+  koti.addItem(Item("Avaimen osan 3", "Kerää kaikki osat ja yhdistä ne."))
+  //koti.addItem(Item("Avain", "Tällä saat lukon auki.")) // en tiiä missä pitäs olla tai miten toteutuu
+
+  // vois olla hienompii nää
+
+  //koti.addCharacter(Character("KultaScala", "Se tyyppi jota etitää", DialogueNode("Ai moi")))
+  //en tiiä mikä ongelma
+  //nää pitää laittaa liikkumaan jossain muualla mut nii se toimii tos itemeiski
 
   /** The character that the player controls in the game. */
   val player = Player.getPlayer(middle)

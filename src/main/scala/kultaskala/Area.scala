@@ -15,8 +15,8 @@ class Area(var name: String, var description: String):
   //private val neighbors = Map[String, Area]()
 
   private val doors = Map[String, Door]()
-
   private val items = Map[String, Item]()
+  private val characters = Map[String, Character]()
 
   /** Returns the area that can be reached from this area by moving in the given direction. The result
     * is returned in an `Option`; `None` is returned if there is no exit in the given direction. */
@@ -48,13 +48,19 @@ class Area(var name: String, var description: String):
   def containsItem(itemName: String) : Boolean =
     items.contains(itemName)
 
-  def addCharacter(character: Character): Unit = ???
+  def addCharacter(character: Character): Unit =
+    characters.addOne(character.name -> character)
 
-  //Tää voi olla aika öö huono/erittäin huono mut ompahan ny jotain tässänäin
-  def removeCharacter(character: Character): Option[Item] = ???
+  def removeCharacter(charName: String): Option[Character] =
+    characters.remove(charName)
 
-  def containsCharacter(character: Character): Boolean = ???
+  def containsCharacter(charName: String): Boolean =
+    characters.contains(charName)
 
+  def hahmoLista = characters // öö joo huono tapa en tiiä miten tekee järkevämmin
+
+  //jos haluu tehä sen et ne hahmot liikkuu paikast toiseen nii pitää jotenki varmaa
+  //käyttää näit komentoi siihe luovasti (siis add, remove...)
 
   /** Returns a multi-line description of the area as a player sees it. This includes a basic
     * description of the area as well as information about exits and items. If there are no
@@ -63,11 +69,11 @@ class Area(var name: String, var description: String):
     * value has the form "DESCRIPTION\nYou see here: ITEMS SEPARATED BY SPACES\n\nExits available:
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
-    val exitList = "\n\nExits available: " + this.doors.keys.mkString(" ")
+    val exitList = "\n\nMahdolliset reitit: " + this.doors.keys.mkString(" ")
     if items.isEmpty then
       this.description + exitList
     else
-      val itemsList = "\nYou see here: " + this.items.values.mkString(" ")
+      val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(" ")
       this.description + itemsList + exitList
 
 

@@ -45,7 +45,6 @@ class Player:
     this.quitCommandGiven = true
     ""
 
-
   def drop(itemName: String): String =
     if has(itemName) then
       location.addItem(items(itemName))
@@ -64,7 +63,7 @@ class Player:
     if location.containsItem(itemName) then
       items.addOne(itemName -> location.removeItem(itemName)
         .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-      "You pick up the " + itemName
+      "You pick up the " + itemName + "."
     else
       "There is no" + itemName + " here to pick up."
 
@@ -77,8 +76,11 @@ class Player:
   def has(itemName: String): Boolean =
     items.contains(itemName)
 
-  def puhu(hahmoNimi: String) =
-    ??? //hahmo.alotusDia //if huone.contains(hahmoNimi) -> ota hahmo ja käske sen alotusDia
+  def puhu(hahmonNimi: String) =
+    if location.containsCharacter(hahmonNimi) then
+      location.hahmoLista(hahmonNimi).puhu
+    else
+      "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
   /** Returns a brief description of the player’s state, for debugging purposes. */
   override def toString = "Now at: " + this.location.name
