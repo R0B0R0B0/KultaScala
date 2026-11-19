@@ -16,7 +16,7 @@ class Area(var name: String, var description: String):
 
   private val doors = Map[String, Door]()
   private val items = Map[String, Item]()
-  private val characters = Map[String, Character]()
+  private val characters = Map[String, GameCharacter]()
 
   /** Returns the area that can be reached from this area by moving in the given direction. The result
     * is returned in an `Option`; `None` is returned if there is no exit in the given direction. */
@@ -48,10 +48,10 @@ class Area(var name: String, var description: String):
   def containsItem(itemName: String) : Boolean =
     items.contains(itemName)
 
-  def addCharacter(character: Character): Unit =
+  def addCharacter(character: GameCharacter): Unit =
     characters.addOne(character.name -> character)
 
-  def removeCharacter(charName: String): Option[Character] =
+  def removeCharacter(charName: String): Option[GameCharacter] =
     characters.remove(charName)
 
   def containsCharacter(charName: String): Boolean =
