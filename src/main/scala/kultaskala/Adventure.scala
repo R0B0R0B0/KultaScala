@@ -50,26 +50,26 @@ class Adventure:
   tangle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(koti),   "south" -> Door(southForest), "west" -> Door(northForest)))
   koti       .setDoors(Vector(                                                                                    "west" -> Door(tangle)     ))
 
-  clearing.addItem(Item("Scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
-  southForest.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
-  koti.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
-  koti.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
-  koti.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
-  koti.addItem(Item("Scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
-  koti.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
-  koti.addItem(Item("Avaimen osan 1", "Kerää kaikki osat ja yhdistä ne."))
-  koti.addItem(Item("Avaimen osan 2", "Kerää kaikki osat ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
-  koti.addItem(Item("Avaimen osan 3", "Kerää kaikki osat ja yhdistä ne."))
+  clearing.addItem(Item("scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
+  southForest.addItem(Item("viisas kivi", "Mukanasi kulkeva tiedon lähde."))
+  koti.addItem(Item("scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
+  koti.addItem(Item("scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
+  koti.addItem(Item("scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
+  koti.addItem(Item("scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
+  koti.addItem(Item("kultascalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
+  koti.addItem(Item("avaimen osa 1", "Kerää kaikki osat ja yhdistä ne."))
+  koti.addItem(Item("avaimen osa 2", "Kerää kaikki osat ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
+  koti.addItem(Item("avaimen osa 3", "Kerää kaikki osat ja yhdistä ne."))
   //koti.addItem(Item("Avain", "Tällä saat lukon auki.")) // en tiiä missä pitäs olla tai miten toteutuu
 
   // vois olla hienompii nää
 
-  //koti.addCharacter(Character("KultaScala", "Se tyyppi jota etitää", DialogueNode("Ai moi")))
+  koti.addCharacter(new Character("KultaScala", "Se tyyppi jota etitää", Tyhja("Ai moi")))
   //en tiiä mikä ongelma
   //nää pitää laittaa liikkumaan jossain muualla mut nii se toimii tos itemeiski
 
   /** The character that the player controls in the game. */
-  val player = Player.getPlayer(middle)
+  val player = Player.getPlayer(koti)
 
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0
@@ -91,11 +91,11 @@ class Adventure:
     * will be different depending on whether the player has completed their quest. */
   def goodbyeMessage =
     if this.isComplete then
-      "Home at last... and phew, just in time! Well done!"
+      "Vihdoin kotona... ja löysit KultaScalan! Onnea!"
     else if this.turnCount == this.timeLimit then
-      "Oh no! Time's up. Starved of entertainment, you collapse and weep like a child.\nGame over!"
+      "Voi ei! Aika on loppu. Starved of entertainment, you collapse and weep like a child.\nPeli on ohi!"
     else  // game over due to player quitting
-      "Quitter!"
+      "Luovuttaja!"
 
 
   /** Plays a turn by executing the given in-game command, such as “go west”. Returns a textual
@@ -106,7 +106,7 @@ class Adventure:
     val outcomeReport = action.execute(this.player)
     if outcomeReport.isDefined then
       this.turnCount += 1
-    outcomeReport.getOrElse(s"""Unknown command: "$command".""")
+    outcomeReport.getOrElse(s"""Tuntematon komento: "$command".""")
 
 end Adventure
 

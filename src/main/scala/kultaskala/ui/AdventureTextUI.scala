@@ -37,7 +37,7 @@ private class TextUI(val game: Adventure):
     * report of what happened.  */
   def playTurn() =
     println()
-    val command = readLine("Käsky: ")
+    val command = readLine("Komento: ")
     val turnReport = this.game.playTurn(command)
     if turnReport.nonEmpty then
       println(turnReport)

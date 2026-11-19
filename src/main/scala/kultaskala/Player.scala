@@ -31,12 +31,12 @@ class Player:
   def go(direction: String) =
     val destination = this.location.neighbor(direction)
     this.currentLocation = destination.getOrElse(this.currentLocation)
-    if destination.isDefined then s"You go $direction." else s"You can't go $direction."
+    if destination.isDefined then s"Menet suuntaan $direction." else s"Et voi mennä suuntaan $direction."
 
 
   /** Causes the player to rest for a short while (this has no substantial effect in game terms).
     * Returns a description of what happened. */
-  def rest() = "You rest for a while. Better get a move on, though."
+  def rest() = "Lepäät hetken. Kannattaa tosin kiirehtiä!"
 
 
   /** Signals that the player wants to quit the game. Returns a description of what happened
@@ -49,29 +49,29 @@ class Player:
     if has(itemName) then
       location.addItem(items(itemName))
       items.remove(itemName)
-      s"You drop the ${itemName}."
+      s"Tiputat esineen ${itemName}."
     else
-      "You don't have that!"
+      "Sinulla ei ole tuota!"
 
   def examine(itemName: String) : String =
     if has(itemName) then
-      s"You look closely at the ${items(itemName)}.\n" + items(itemName).description
+      s"Tutkit tarkasti esinettä ${items(itemName)}.\n" + items(itemName).description
     else
-      "If you want to examine something, you need to pick it up first."
+      "Jotta voit tutkia esinettä, sinun täytyy olla se."
 
   def get(itemName: String) : String =
     if location.containsItem(itemName) then
       items.addOne(itemName -> location.removeItem(itemName)
         .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-      "You pick up the " + itemName + "."
+      "Otat esineen " + itemName + "."
     else
-      "There is no" + itemName + " here to pick up."
+      "Huoneessa ei ole esinettä " + itemName + "."
 
   def inventory: String =
     if items.nonEmpty then
-      s"You are carrying: \n ${items.values.mkString("\n")}"
+      s"Sinulla on mukanasi: \n ${items.values.mkString("\n")}"
     else
-      "You are empty-handed"
+      "Sinulla ei ole mitään mukana tällä hetkellä."
 
   def has(itemName: String): Boolean =
     items.contains(itemName)
@@ -83,7 +83,7 @@ class Player:
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
   /** Returns a brief description of the player’s state, for debugging purposes. */
-  override def toString = "Now at: " + this.location.name
+  override def toString = "Olet huoneessa " + this.location.name
 
 end Player
 
