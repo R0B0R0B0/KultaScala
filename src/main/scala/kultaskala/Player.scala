@@ -14,6 +14,7 @@ class Player:
   private var quitCommandGiven = false              // one-way flag
   private val items = Map[String, Item]()
   private val keys = Vector[Key]()
+  private val characters = location.hahmoLista
 
   def setStartingArea(startingArea: Area) : Unit =
     currentLocation = startingArea
@@ -82,7 +83,7 @@ class Player:
   def puhu(nimi: String) =
     val hahmonNimi = nimi.toLowerCase
     if location.containsCharacter(hahmonNimi) then
-      location.hahmoLista(hahmonNimi).puhu
+      characters(hahmonNimi).puhu
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
