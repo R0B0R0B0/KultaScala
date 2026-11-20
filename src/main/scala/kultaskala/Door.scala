@@ -10,6 +10,8 @@ object LockedDoor extends DoorType
 class Door(val area: Area, val doorType: DoorType = NormalDoor):
   override def toString: String = s"Door type: ${doorType}, Area behind ${area}."
 
+//täst puuttuu muut ovet (flying, secret) ja lisäks sun se makeDoorsList ottaa vaan Dooreja
+
 object Door:
 
   def checkDoorArea(door: Door) : Option[Area] =

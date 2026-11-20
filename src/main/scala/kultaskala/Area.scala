@@ -39,23 +39,22 @@ class Area(var name: String, var description: String):
     doors ++= exits
 
   def addItem(item: Item) : Unit =
-    this.items.addOne(item.name -> item)
+    this.items.addOne(item.name.toLowerCase -> item)
 
   def removeItem(itemName: String) : Option[Item] =
-    items.remove(itemName)
-
+    items.remove(itemName.toLowerCase)
 
   def containsItem(itemName: String) : Boolean =
-    items.contains(itemName)
+    items.contains(itemName.toLowerCase)
 
   def addCharacter(character: GameCharacter): Unit =
-    characters.addOne(character.name -> character)
+    characters.addOne(character.name.toLowerCase -> character)
 
   def removeCharacter(charName: String): Option[GameCharacter] =
-    characters.remove(charName)
+    characters.remove(charName.toLowerCase)
 
   def containsCharacter(charName: String): Boolean =
-    characters.contains(charName)
+    characters.contains(charName.toLowerCase)
 
   def hahmoLista = characters // öö joo huono tapa en tiiä miten tekee järkevämmin
 
@@ -70,11 +69,19 @@ class Area(var name: String, var description: String):
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
     val exitList = "\n\nMahdolliset reitit: " + this.doors.keys.mkString(" ")
-    if items.isEmpty then
+    if items.isEmpty && characters.isEmpty then
       this.description + exitList
-    else
-      val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(" ")
+    else if items.isEmpty && characters.nonEmpty then
+      val hahmoList = "\nHuoneessa on " + this.characters.values.map(_.description).mkString("; ")
+      this.description + hahmoList + exitList
+    else if items.nonEmpty && characters.isEmpty then
+      val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
       this.description + itemsList + exitList
+    else
+      val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
+      val hahmoList = "\nHuoneessa on " + this.characters.values.map(_.description).mkString("; ")
+      //tää desctription ei oikee toimi täs
+      this.description + hahmoList + itemsList + exitList
 
 
   /** Returns a single-line description of the area for debugging purposes. */

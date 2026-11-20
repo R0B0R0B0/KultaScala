@@ -4,8 +4,10 @@ class GameCharacter(var name: String, var description: String, var alotusDia: Di
 
   override def toString = name
 
+  val id = name.toLowerCase
+
   def puhu =
-    alotusDia.sisalto
+    name + ": " + alotusDia.sisalto
 
 end GameCharacter
 

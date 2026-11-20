@@ -14,6 +14,7 @@ class Player:
   private var quitCommandGiven = false              // one-way flag
   private val items = Map[String, Item]()
   private val keys = Vector[Key]()
+  private val characters = location.hahmoLista
 
   def setStartingArea(startingArea: Area) : Unit =
     currentLocation = startingArea
@@ -36,7 +37,7 @@ class Player:
 
   /** Causes the player to rest for a short while (this has no substantial effect in game terms).
     * Returns a description of what happened. */
-  def rest() = "Lepäät hetken. Kannattaa tosin kiirehtiä!"
+  def rest() = "Lepäät hetken. Kannattaa tosin kiirehtiä!" //jotain fancympää?
 
 
   /** Signals that the player wants to quit the game. Returns a description of what happened
@@ -45,7 +46,8 @@ class Player:
     this.quitCommandGiven = true
     ""
 
-  def drop(itemName: String): String =
+  def drop(nimi: String): String =
+    val itemName = nimi.toLowerCase
     if has(itemName) then
       location.addItem(items(itemName))
       items.remove(itemName)
@@ -53,13 +55,15 @@ class Player:
     else
       "Sinulla ei ole tuota!"
 
-  def examine(itemName: String) : String =
+  def examine(nimi: String) : String =
+    val itemName = nimi.toLowerCase
     if has(itemName) then
       s"Tutkit tarkasti esinettä ${items(itemName)}.\n" + items(itemName).description
     else
       "Jotta voit tutkia esinettä, sinun täytyy olla se."
 
-  def get(itemName: String) : String =
+  def get(nimi: String) : String =
+    val itemName = nimi.toLowerCase
     if location.containsItem(itemName) then
       items.addOne(itemName -> location.removeItem(itemName)
         .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
@@ -76,9 +80,10 @@ class Player:
   def has(itemName: String): Boolean =
     items.contains(itemName)
 
-  def puhu(hahmonNimi: String) =
+  def puhu(nimi: String) =
+    val hahmonNimi = nimi.toLowerCase
     if location.containsCharacter(hahmonNimi) then
-      location.hahmoLista(hahmonNimi).puhu
+      characters(hahmonNimi).puhu
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
