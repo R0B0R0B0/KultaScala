@@ -11,8 +11,8 @@ package kultaskala
   * @param description  the item’s description */
 class Item(name: String, description: String) extends BaseItem(name, description)
 
-class KeyItem(name: String, description: String) extends BaseItem(name, description):
-  override def onItemPickup(): Unit = ()
+class KeyItem(name: String, description: String, val key: Key) extends BaseItem(name, description):
+  ??? //override def onItemPickup(): Unit = Player.addKey(key)
 
 end KeyItem
 

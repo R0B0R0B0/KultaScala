@@ -13,7 +13,6 @@ class Door(val area: Area, val doorType: DoorType = NormalDoor):
 //täst puuttuu muut ovet (flying, secret) ja lisäks sun se makeDoorsList ottaa vaan Dooreja
 
 object Door:
-
   def checkDoorArea(door: Door) : Option[Area] =
     door.doorType match
         case NormalDoor => Some(door.area)

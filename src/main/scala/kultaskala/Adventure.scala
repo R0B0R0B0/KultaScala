@@ -14,13 +14,6 @@ class Adventure:
   val title = "KultaScalan seikkailut"
 
   private val koti        = Area("Koti", "Oma koti kullan kallis. Enää puuttuu KultaScala.")
-  private val huone1      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone2      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone3      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone4      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone5      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone6      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
-  private val huone7      = Area("Huone", "Tavallinen huone. Ei mitään ihmeellistä.")
 
   private val scalepa     = Area("Scalepa", "Olet lähikaupassasi. Täällä näyttäisi olevan kaikenlaista tavaraa.")
   private val piha        = Area("Piha", "Olet kotipihallasi. ...")
@@ -33,6 +26,20 @@ class Adventure:
 
   private val lammikko    = Area("Lammikko", "Olet lammikon äärellä. ...") //mahd jotain KultaScalasta
   private val labyrintti  = Area("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
+  //labyrintti saattaa olla isompi
+
+  private val huone1      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone2      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone3      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone4      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone5      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone6      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone7      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+
+  private val kaytava1  = Area("Käytävä", "Olet hieman hämärässä käytävässä. ...")
+  private val kaytava2  = Area("Käytävä", "Olet hieman hämärässä käytävässä. ...")
+
+  private val tyhjyys     = Area("", "")
 
   private val destination = koti
 
@@ -52,45 +59,47 @@ class Adventure:
   koti       .setDoors(makeDoorsList( Vector(Door(huone1), EmptyDoor, EmptyDoor, EmptyDoor) ))
 
   keittio    .setDoors(makeDoorsList( Vector(Door(olohuone),EmptyDoor,EmptyDoor,Door(parveke) )))
-  parveke    .setDoors(makeDoorsList( Vector(Door(makuuhuone),Door(keittio),EmptyDoor,Door(verstas)) )) //verstas = FlyingDoor
+  parveke    .setDoors(makeDoorsList( Vector(Door(makuuhuone),Door(keittio),EmptyDoor,Door(verstas, FlyingDoor)) ))
   makuuhuone .setDoors(makeDoorsList( Vector(EmptyDoor,Door(olohuone),Door(parveke),EmptyDoor) ))
   olohuone   .setDoors(makeDoorsList( Vector(Door(huone2),EmptyDoor,Door(keittio),Door(makuuhuone)) ))
-  verstas    .setDoors(makeDoorsList( Vector(EmptyDoor,Door(parveke),EmptyDoor,EmptyDoor) )) //parveke = FlyingDoor; mahdExtra(länsi) = ???
+  verstas    .setDoors(makeDoorsList( Vector(EmptyDoor,Door(parveke, FlyingDoor),EmptyDoor,EmptyDoor) )) //mahdExtra(länsi) = ???
 
-  huone1     .setDoors(makeDoorsList( Vector(Door(huone6),Door(huone7),Door(koti),Door(huone2)) )) //huone6 = SecretDoor
-  huone2     .setDoors(makeDoorsList( Vector(Door(huone5),Door(huone1),Door(olohuone),Door(huone3)) )) //huone5 = SecretDoor
+  huone1     .setDoors(makeDoorsList( Vector(Door(huone6, SecretDoor),Door(huone7),Door(koti),Door(huone2)) ))
+  huone2     .setDoors(makeDoorsList( Vector(Door(huone5, SecretDoor),Door(huone1),Door(olohuone),Door(huone3)) ))
   huone3     .setDoors(makeDoorsList( Vector(Door(huone4),EmptyDoor,Door(huone2),Door(labyrintti)) ))
-  huone4     .setDoors(makeDoorsList( Vector(EmptyDoor,Door(huone5),Door(huone1),Door(huone3)) )) //huone1 = SecretDoor
-  huone5     .setDoors(makeDoorsList( Vector(Door(lammikko),Door(huone6),Door(huone7),Door(huone4)) )) //lammikko = LockedDoor; huone7 = SecretDoor
+  huone4     .setDoors(makeDoorsList( Vector(EmptyDoor,Door(huone5),Door(huone1, SecretDoor),Door(huone3)) ))
+  huone5     .setDoors(makeDoorsList( Vector(Door(lammikko, LockedDoor),Door(huone6),Door(huone7, SecretDoor),Door(huone4)) ))
   huone6     .setDoors(makeDoorsList( Vector(EmptyDoor,EmptyDoor,Door(huone7),Door(huone5)) ))
 
-  //setDoors(makeDoorsList( Vector(Door(),Door(),Door(),Door()) ))
+  labyrintti .setDoors(makeDoorsList( Vector(Door(tyhjyys),Door(huone3),Door(tyhjyys),Door(tyhjyys) ))) //@kaikki = LabDoor (tai vastaava)
+  kaytava1   .setDoors(makeDoorsList( Vector(EmptyDoor,Door(huone3),EmptyDoor,EmptyDoor) )) //huone3 = Door TAI SecretDoor
 
-  koti.addItem(Item("Scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
+  lammikko   .setDoors(makeDoorsList( Vector(EmptyDoor,EmptyDoor,Door(huone5),Door(kaytava2)) ))
+  kaytava2   .setDoors(makeDoorsList( Vector(EmptyDoor,Door(lammikko),Door(huone4),EmptyDoor) )) //huone4 = Door TAI SecretDoor
+
+  //setDoors(makeDoorsList( Vector(Door(),Door(),Door(),Door()) ))
+  //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
+
+  //koti.addItem(Item("Scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
   koti.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
   koti.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
   koti.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
   koti.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
   koti.addItem(Item("scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
   keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
-  koti.addItem(Item("avaimen osa 1", "Kerää kaikki osat ja yhdistä ne."))
-  koti.addItem(Item("avaimen osa 2", "Kerää kaikki osat ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
-  koti.addItem(Item("avaimen osa 3", "Kerää kaikki osat ja yhdistä ne."))
-  //koti.addItem(Item("Avain", "Tällä saat lukon auki.")) // en tiiä missä pitäs olla tai miten toteutuu
+  scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne."))
+  kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
+  koti.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne."))
 
-  // vois olla hienompii nää
-
-  koti.addCharacter(GameCharacter("KultaScala", "se tyyppi, jota etitää", Tyhja("Ai moi")))
-  koti.addCharacter(GameCharacter("Väinämöinen", "joku vanha loilottaja, antaa avaimen", Tyhja("Laulampahan teihät suohon")))
+  lammikko.addCharacter(GameCharacter("KultaScala", "se tyyppi, jota etitää", Tyhja("Ai moi")))
+  koti.addCharacter(GameCharacter("Väinämöinen", "joku vanha loilottaja, antaa etsijän", Tyhja("Laulampahan teihät suohon")))
   koti.addCharacter(GameCharacter("ChatGPT", "kaikkitietävä tyhjänpuhuja", Tyhja("Juuh paljon asiaa")))
-  koti.addCharacter(GameCharacter("Peeveli", "arvuutteleva vihollisesi", Tyhja("Yritäp arvaap")))
+  huone6.addCharacter(GameCharacter("Peeveli", "arvuutteleva vihollisesi", Tyhja("Yritäp arvaap")))
   koti.addCharacter(GameCharacter("Ötökkä", "??", Tyhja("höpötihöpöti")))
-  koti.addCharacter(GameCharacter("Lentävä Scalakukko", "lennättää sinut Ilmarisen luo", Tyhja("???")))
-  koti.addCharacter(GameCharacter("Talvi", "labyrinttityyppi", Tyhja("???")))
-  koti.addCharacter(GameCharacter("Ilmarinen", "kasaa avaimen, seppä", Tyhja("Onkos avaimet?")))
-  koti.addCharacter(GameCharacter("Peruna", "kulkee maljan kanssa karkuun", Tyhja("???")))
-  //en tiiä mikä ongelma
-  //nää pitää laittaa liikkumaan jossain muualla mut nii se toimii tos itemeiski
+  parveke.addCharacter(GameCharacter("Lentävä Scalakukko", "lennättää sinut Ilmarisen luo", Tyhja("???")))
+  labyrintti.addCharacter(GameCharacter("Talvi", "labyrinttityyppi", Tyhja("???")))
+  verstas.addCharacter(GameCharacter("Ilmarinen", "kasaa avaimen, seppä", Tyhja("Onkos avaimet?")))
+  keittio.addCharacter(GameCharacter("Peruna", "kulkee maljan kanssa karkuun", Tyhja("???")))
 
   /** The character that the player controls in the game. */
   val player = Player.getPlayer(koti)

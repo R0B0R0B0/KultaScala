@@ -72,14 +72,14 @@ class Area(var name: String, var description: String):
     if items.isEmpty && characters.isEmpty then
       this.description + exitList
     else if items.isEmpty && characters.nonEmpty then
-      val hahmoList = "\nHuoneessa on " + this.characters.values.map(_.description).mkString("; ")
+      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString("; ") //ois kiva jos ois => hahmonNimi (hahmonNimi.description)
       this.description + hahmoList + exitList
     else if items.nonEmpty && characters.isEmpty then
       val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
       this.description + itemsList + exitList
     else
       val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
-      val hahmoList = "\nHuoneessa on " + this.characters.values.map(_.description).mkString("; ")
+      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString("; ")
       //tää desctription ei oikee toimi täs
       this.description + hahmoList + itemsList + exitList
 
