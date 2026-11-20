@@ -11,14 +11,14 @@ package kultaskala
 class Adventure:
 
   /** the name of the game */
-  val title = "??? KultaScala seikkailu"
+  val title = "KultaScalan seikkailut"
 
   private val middle      = Area("Forest", "You are somewhere in the forest. There are a lot of trees here.\nBirds are singing.")
   private val northForest = Area("Forest", "You are somewhere in the forest. A tangle of bushes blocks further passage north.\nBirds are singing.")
   private val southForest = Area("Forest", "The forest just goes on and on.")
   private val clearing    = Area("Forest Clearing", "You are at a small clearing in the middle of the forest.\nNearly invisible, twisted paths lead in many directions.")
   private val tangle      = Area("Tangle of Bushes", "You are in a dense tangle of bushes. It's hard to see exactly where you're going.")
-  private val koti        = Area("Koti", "Koti kullan kallis. Enää puuttuu KultaScala.")
+  private val koti        = Area("Koti", "Oma koti kullan kallis. Enää puuttuu KultaScala.")
   private val destination = koti
 
   private val scalepa     = Area("Scalepa", "Olet lähikaupassasi. Täällä näyttäisi olevan kaikenlaista tavaraa.")
@@ -50,13 +50,13 @@ class Adventure:
   tangle     .setDoors(Vector("north" -> Door(northForest), "east" -> Door(koti),   "south" -> Door(southForest), "west" -> Door(northForest)))
   koti       .setDoors(Vector(                                                                                    "west" -> Door(tangle)     ))
 
-  clearing.addItem(Item("scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
-  southForest.addItem(Item("viisas kivi", "Mukanasi kulkeva tiedon lähde."))
-  koti.addItem(Item("scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
-  koti.addItem(Item("scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
-  koti.addItem(Item("scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
+  clearing.addItem(Item("Scalaovien etsijä", "Kannettaessa ja käyttäessä näyttää salaovien sijainnit."))
+  southForest.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
+  koti.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
+  koti.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
+  koti.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
   koti.addItem(Item("scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
-  koti.addItem(Item("kultascalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
+  koti.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
   koti.addItem(Item("avaimen osa 1", "Kerää kaikki osat ja yhdistä ne."))
   koti.addItem(Item("avaimen osa 2", "Kerää kaikki osat ja yhdistä ne.")) //näihin vois laittaa jonku kertoimen joka kertois kuin suur osa sul on
   koti.addItem(Item("avaimen osa 3", "Kerää kaikki osat ja yhdistä ne."))
@@ -64,7 +64,15 @@ class Adventure:
 
   // vois olla hienompii nää
 
-  koti.addCharacter(GameCharacter("KultaScala", "Se tyyppi jota etitää", Tyhja("Ai moi")))
+  koti.addCharacter(GameCharacter("KultaScala", "se tyyppi, jota etitää", Tyhja("Ai moi")))
+  koti.addCharacter(GameCharacter("Väinämöinen", "joku vanha loilottaja, antaa avaimen", Tyhja("Laulampahan teihät suohon")))
+  koti.addCharacter(GameCharacter("ChatGPT", "kaikkitietävä tyhjänpuhuja", Tyhja("Juuh paljon asiaa")))
+  koti.addCharacter(GameCharacter("Peeveli", "arvuutteleva vihollisesi", Tyhja("Yritäp arvaap")))
+  koti.addCharacter(GameCharacter("Ötökkä", "??", Tyhja("höpötihöpöti")))
+  koti.addCharacter(GameCharacter("Lentävä Scalakukko", "lennättää sinut Ilmarisen luo", Tyhja("???")))
+  koti.addCharacter(GameCharacter("Talvi", "labyrinttityyppi", Tyhja("???")))
+  koti.addCharacter(GameCharacter("Ilmarinen", "kasaa avaimen, seppä", Tyhja("Onkos avaimet?")))
+  koti.addCharacter(GameCharacter("Peruna", "kulkee maljan kanssa karkuun", Tyhja("???")))
   //en tiiä mikä ongelma
   //nää pitää laittaa liikkumaan jossain muualla mut nii se toimii tos itemeiski
 
@@ -79,12 +87,13 @@ class Adventure:
 
   /** Determines if the adventure is complete, that is, if the player has won. */
   def isComplete = this.player.location == this.destination && player.has("battery") && player.has("remote")
+  //voittoehot on hieman ehkä vielä pielessä
 
   /** Determines whether the player has won, lost, or quit, thereby ending the game. */
   def isOver = this.isComplete || this.player.hasQuit || this.turnCount == this.timeLimit
 
   /** Returns a message that is to be displayed to the player at the beginning of the game. */
-  def welcomeMessage = "You are lost in the woods. Find your way back home.\n\nBetter hurry, 'cause Scalatut elämät is on real soon now. And you can't miss Scalkkarit, right?"
+  def welcomeMessage = "\nOlet kotonasi, mutta huomaat, että lemmikkikultakalasi KultaScala on kadonnut!\n\nJotain jotain KultaScalasta juu pitäs saada nopee takas ties mitä sille on käyny"
 
 
   /** Returns a message that is to be displayed to the player at the end of the game. The message
