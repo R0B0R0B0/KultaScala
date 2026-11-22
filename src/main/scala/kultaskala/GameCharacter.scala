@@ -2,14 +2,14 @@ package kultaskala
 
 import scala.io.StdIn.*
 
-sealed trait BaseChar(val name: String, val description: String, val alotusDia: DialogueNode):
+sealed trait BaseChar(val name: String, val alotusDia: DialogueNode):
   override def toString = name
   def puhu: String = name + ": " + alotusDia.sisalto
 
 
-class GameCharacter(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia)
+class GameCharacter(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia)
 
-class Vainamoinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
+class Vainamoinen(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   var antanutAvaimen: Boolean = false
   override def puhu =
     if !antanutAvaimen then
@@ -19,7 +19,7 @@ class Vainamoinen(name: String, description: String, alotusDia: DialogueNode) ex
     else
       name + ": " + alotusDia.sisalto
 
-class Ilmarinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
+class Ilmarinen(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   override def puhu =
     if Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3") then
       Player.removeItem("avaimen osa 1")
@@ -30,7 +30,7 @@ class Ilmarinen(name: String, description: String, alotusDia: DialogueNode) exte
     else
       name + ": " + alotusDia.sisalto
 
-//class Peeveli(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
+//class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   //val sananPituus = 8
   //var peli = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus))
 
