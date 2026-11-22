@@ -91,14 +91,16 @@ class Player:
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
-  def help =
+  def help: String =
     "Tässä on hieman apuja pelin pelaamiseen."
     + "\nPelissä on seuraavia komentoja: "
-    + "\n puhu/speak [hahmon nimi] - voit jutella henkilöille (näkyvät ruudulla, jos ovat huoneessa)"
-    + "\n käytä/use [esineen nimi] - voit käyttää esinettä sen käyttötarkoitukseen"
-    + "\nJotain muuta apua..."
+    + "\n 'puhu/speak [hahmon nimi]' - voit jutella henkilöille (näkyvät ruudulla, jos ovat huoneessa)"
+    + "\n 'käytä/use [esineen nimi]' - voit käyttää esinettä sen käyttötarkoitukseen"
+    + "\n\nKomennot pitää kirjoittaa perusmuodossa. Esim. 'mene pohjoinen' tai 'puhu Peeveli'. Ei ole väliä kirjoitetaanko nimet isolla vai pienellä."
 
   def use = ""
+  
+  
 
   /** Returns a brief description of the player’s state, for debugging purposes. */
   override def toString = "Olet huoneessa " + this.location.name
@@ -117,6 +119,8 @@ object Player:
   def addItem(itemName: String, item: Item) = player.items.addOne(itemName -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
+  def move(suunta: String) = player.currentLocation = player.location.neighbor(suunta).getOrElse(player.currentLocation)
+  
   //Should only be called once.
   def getPlayer(startingPosition: Area) : Player =
     player.setStartingArea(startingPosition)

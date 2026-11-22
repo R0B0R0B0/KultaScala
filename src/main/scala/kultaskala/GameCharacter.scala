@@ -2,9 +2,10 @@ package kultaskala
 
 import scala.io.StdIn.*
 
-trait BaseCharacter(val name: String, val alotusDia: DialogueNode):
+trait BaseCharacter(val name: String, val alotusDia: DialogueNode, var sijainti: Area):
   override def toString = name
   def puhu: String = name + ": " + alotusDia
+  def liiku(suunta: String) = this.sijainti = this.sijainti.neighbor(suunta).getOrElse(this.sijainti)
 
 
 class GameCharacter(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia)
@@ -36,6 +37,21 @@ class Ilmarinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(nam
       name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia
     else
       name + ": " + alotusDia
+
+class LentavaScalaKukko(name: String, repliikki: DialogueNode, sijainti: Area) extends BaseCharacter(name, repliikki, sijainti):
+  override def puhu =
+    var mennytKerran = false
+    if Player.hasItem("scalanmaksaöljy") && !mennytKerran then
+      Player.removeItem("scalanmaksaöljy")
+      Player.move("länsi")
+      this.liiku("länsi")
+      mennytKerran = true
+      "Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen."
+    else if ??? then
+      ???
+    else
+      repliikki.sisalto
+
 
 //class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   //val sananPituus = 8

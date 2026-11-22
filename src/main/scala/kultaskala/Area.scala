@@ -68,6 +68,9 @@ class Area(var name: String, var description: String):
 
   def addCharacter(character: BaseCharacter): Unit =
     characters.addOne(character.name.toLowerCase -> character)
+  
+  def addCharacter(nimi: String, vastaus: DialogueNode) =
+    characters.addOne(nimi.toLowerCase -> GameCharacter(nimi, vastaus, this))
 
   def removeCharacter(charName: String): Option[BaseCharacter] =
     characters.remove(charName.toLowerCase)
