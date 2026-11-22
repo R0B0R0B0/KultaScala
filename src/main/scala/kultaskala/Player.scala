@@ -37,7 +37,7 @@ class Player:
 
   /** Causes the player to rest for a short while (this has no substantial effect in game terms).
     * Returns a description of what happened. */
-  def rest() = "Lepäät hetken. Kannattaa tosin kiirehtiä!" //jotain fancympää?
+  def rest() = "Lepäät hetken. Nyt kannattaa tosin kiirehtiä!" //jotain fancympää?
 
 
   /** Signals that the player wants to quit the game. Returns a description of what happened
@@ -78,7 +78,8 @@ class Player:
     else
       "Sinulla ei ole mitään mukana tällä hetkellä."
 
-  def has(itemName: String): Boolean =
+  def has(item: String): Boolean =
+    val itemName = item.toLowerCase
     items.contains(itemName)
 
   def puhu(nimi: String) =
@@ -87,6 +88,15 @@ class Player:
       location.hahmoLista(hahmonNimi).puhu
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
+
+  def help =
+    "Tässä on hieman apuja pelin pelaamiseen."
+    + "\nPelissä on seuraavia komentoja: "
+    + "\n puhu/speak [hahmon nimi] - voit jutella henkilöille (näkyvät ruudulla, jos ovat huoneessa)"
+    + "\n käytä/use [esineen nimi] - voit käyttää esinettä sen käyttötarkoitukseen"
+    + "\nJotain muuta apua..."
+
+  def use = ""
 
   /** Returns a brief description of the player’s state, for debugging purposes. */
   override def toString = "Olet huoneessa " + this.location.name

@@ -25,6 +25,7 @@ class Action(input: String):
       case "inventory" => Some(actor.inventory)
       case "examine"   => Some(actor.examine(modifiers))
       case "speak"     => Some(actor.puhu(modifiers))
+      case "help"      => Some(actor.help)
 
       case "mene"      => Some(actor.go(this.modifiers))
       case "lepää"     => Some(actor.rest())
@@ -34,6 +35,7 @@ class Action(input: String):
       case "tavarat"   => Some(actor.inventory)
       case "tutki"     => Some(actor.examine(modifiers))
       case "puhu"      => Some(actor.puhu(modifiers))
+      case "apua"      => Some(actor.help)
 
       case other       => None
   end execute

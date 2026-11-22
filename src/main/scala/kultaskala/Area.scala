@@ -82,19 +82,18 @@ class Area(var name: String, var description: String):
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
     def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).keys
-
-    val exitList = "\n\nMahdolliset reitit: " + usableDoors.mkString(" ")
+    val exitList = "\n\nMahdolliset reitit: " + usableDoors.mkString(", ")
     if items.isEmpty && characters.isEmpty then
       this.description + exitList
     else if items.isEmpty && characters.nonEmpty then
-      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString("; ") //ois kiva jos ois => hahmonNimi (hahmonNimi.description)
+      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString(", ") //ois kiva jos ois => hahmonNimi (hahmonNimi.description)
       this.description + hahmoList + exitList
     else if items.nonEmpty && characters.isEmpty then
       val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
       this.description + itemsList + exitList
     else
       val itemsList = "\nEdessäsi näet: " + this.items.values.mkString(", ")
-      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString("; ")
+      val hahmoList = "\nHuoneessa on " + this.characters.values.mkString(", ")
       //tää desctription ei oikee toimi täs
       this.description + hahmoList + itemsList + exitList
 

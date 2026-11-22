@@ -44,6 +44,7 @@ class Adventure:
   private val destination = koti
 
   koti       .setDoors( Vector(Door(huone1), EmptyDoor, EmptyDoor, EmptyDoor) )
+
   keittio    .setDoors( Vector(Door(olohuone),EmptyDoor,EmptyDoor,Door(parveke) ))
   parveke    .setDoors( Vector(Door(makuuhuone),Door(keittio),EmptyDoor,Door(verstas, FlyingDoor)) )
   makuuhuone .setDoors( Vector(EmptyDoor,Door(olohuone),Door(parveke),EmptyDoor) )
@@ -99,14 +100,13 @@ class Adventure:
 
 
   /** Determines if the adventure is complete, that is, if the player has won. */
-  def isComplete = this.player.location == this.destination && player.has("battery") && player.has("remote")
-  //voittoehot on hieman ehkä vielä pielessä
+  def isComplete = this.player.location == this.destination && player.has("KultaScala") && player.has("KultaScalan malja")
 
   /** Determines whether the player has won, lost, or quit, thereby ending the game. */
   def isOver = this.isComplete || this.player.hasQuit || this.turnCount == this.timeLimit
 
   /** Returns a message that is to be displayed to the player at the beginning of the game. */
-  def welcomeMessage = "\nOlet kotonasi, mutta huomaat, että lemmikkikultakalasi KultaScala on kadonnut!\n\nJotain jotain KultaScalasta juu pitäs saada nopee takas ties mitä sille on käyny"
+  def welcomeMessage = "\nOlet kotonasi, mutta huomaat, että lemmikkikultakalasi KultaScala on kadonnut!\nKultaScala on sinulle hyvin tärkeä etkä selviä ilman sitä. Siksi on tärkeää löytää se nopeasti.\nTies vaikka mitä sille on jo ehtinyt käymään!\n\nApua saat aina komennolla apua/help."
 
 
   /** Returns a message that is to be displayed to the player at the end of the game. The message
@@ -115,7 +115,7 @@ class Adventure:
     if this.isComplete then
       "Vihdoin kotona... ja löysit KultaScalan! Onnea!"
     else if this.turnCount == this.timeLimit then
-      "Voi ei! Aika on loppu. Starved of entertainment, you collapse and weep like a child.\nPeli on ohi!"
+      "Voi ei! Aika on loppu. Et kestä enää ilman KultaScalaa ja lyyhistyt maahan.\nPeli on ohi!"
     else  // game over due to player quitting
       "Luovuttaja!"
 
