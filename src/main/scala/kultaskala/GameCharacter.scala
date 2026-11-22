@@ -4,17 +4,27 @@ import scala.io.StdIn.*
 
 trait BaseCharacter(val name: String, val alotusDia: DialogueNode):
   override def toString = name
-  def puhu: String = name + ": " + alotusDia.sisalto
+  def puhu: String = name + ": " + alotusDia
 
 
 class GameCharacter(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia)
-
+/*
 object Vainamoinen extends GameCharacter("Väinämöinen",
   KonditionaalinenVastaus(
     if Player.hasKey(CanSeeSecretDoors) then 1 else 0,
     Vector(FunktioVastaus("Tässä Scalaovien etsijä. Nyt voit nähdä salaisia Scalaovia ja mennä niistä läpi.", Player.addKey(CanSeeSecretDoors)),
            NormiVastaus("Laulampahan teihät suohon."))
   ))
+*/
+class Vainamoinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia):
+  var antanutAvaimen: Boolean = false
+  override def puhu =
+    if !antanutAvaimen then
+      Player.addItem( "Scalaovien etsijä", Item("Scalaovien etsijä", "kannettaessa ja käyttäessä näyttää salaovien sijainnit.") ) //tosin tää ei toimi koska ei välttii oo samas paikas
+      antanutAvaimen = true
+      name + ": " + "Tässä Scalaovien etsijä (tavaroissasi). " + alotusDia
+    else
+      name + ": " + alotusDia
 
 class Ilmarinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia):
   override def puhu =
@@ -23,9 +33,9 @@ class Ilmarinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(nam
       Player.removeItem("avaimen osa 2")
       Player.removeItem("avaimen osa 3")
       Player.addItem( "Avain", Item("Avain", "avaa lukitun oven") )
-      name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia.sisalto
+      name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia
     else
-      name + ": " + alotusDia.sisalto
+      name + ": " + alotusDia
 
 //class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   //val sananPituus = 8
