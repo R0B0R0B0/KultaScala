@@ -1,6 +1,8 @@
 package kultaskala
 
+import scala.collection.mutable
 import scala.collection.mutable.Map
+import scala.io.StdIn.*
 
 /** A `Player` object represents a player character controlled by the real-life user
   * of the program.
@@ -13,7 +15,7 @@ class Player:
   private var currentLocation = EmptyDoor.area      // gatherer: changes in relation to the previous location
   private var quitCommandGiven = false              // one-way flag
   private val items = Map[String, Item]()
-  private val keys = Vector[Key]()
+  private val keys = mutable.Buffer[Key]()
 
   def setStartingArea(startingArea: Area) : Unit =
     currentLocation = startingArea
@@ -47,6 +49,7 @@ class Player:
   def drop(nimi: String): String =
     val itemName = nimi.toLowerCase
     if has(itemName) then
+      items(itemName).onItemDrop()
       location.addItem(items(itemName))
       items.remove(itemName)
       s"Tiputat esineen ${itemName}."
@@ -95,6 +98,8 @@ object Player:
   private val player = new Player
 
   def hasKey(key: Key) : Boolean = player.keys.contains(key)
+  def addKey(key: Key) : Unit = player.keys.addOne(key)
+  def removeKey(key: Key): Option[Key] = Some(player.keys.remove(player.keys.indexOf(key)))
 
   def hasItem(itemName: String): Boolean = player.items.contains(itemName)
   def addItem(itemName: String, item: Item) = player.items.addOne(itemName -> item)

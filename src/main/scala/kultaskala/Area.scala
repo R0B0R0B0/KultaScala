@@ -16,7 +16,7 @@ class Area(var name: String, var description: String):
 
   private val doors = Map[String, Door]()
   private val items = Map[String, Item]()
-  private val characters = Map[String, BaseChar]()
+  private val characters = Map[String, BaseCharacter]()
 
   /** Returns the area that can be reached from this area by moving in the given direction. The result
     * is returned in an `Option`; `None` is returned if there is no exit in the given direction. */
@@ -47,9 +47,9 @@ class Area(var name: String, var description: String):
   // 3. South
   // 4. West
   // I
-  def setDoors(doors: Vector[Door]) : Vector[(String, Door)] =
+  def setDoors(newDoors: Vector[Door]) : Unit =
     val directions : Vector[String] = Vector("pohjoinen","itä","etelä","länsi")
-     directions.zip(doors).filter((a,b) => b != EmptyDoor)
+     doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
 
   def addItem(item: Item) : Unit =
     this.items.addOne(item.name.toLowerCase -> item)
@@ -60,10 +60,10 @@ class Area(var name: String, var description: String):
   def containsItem(itemName: String) : Boolean =
     items.contains(itemName.toLowerCase)
 
-  def addCharacter(character: BaseChar): Unit =
+  def addCharacter(character: BaseCharacter): Unit =
     characters.addOne(character.name.toLowerCase -> character)
 
-  def removeCharacter(charName: String): Option[BaseChar] =
+  def removeCharacter(charName: String): Option[BaseCharacter] =
     characters.remove(charName.toLowerCase)
 
   def containsCharacter(charName: String): Boolean =
@@ -81,7 +81,9 @@ class Area(var name: String, var description: String):
     * value has the form "DESCRIPTION\nYou see here: ITEMS SEPARATED BY SPACES\n\nExits available:
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
-    val exitList = "\n\nMahdolliset reitit: " + this.doors.keys.mkString(" ")
+    def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).keys
+
+    val exitList = "\n\nMahdolliset reitit: " + usableDoors.mkString(" ")
     if items.isEmpty && characters.isEmpty then
       this.description + exitList
     else if items.isEmpty && characters.nonEmpty then

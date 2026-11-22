@@ -12,7 +12,8 @@ package kultaskala
 class Item(name: String, description: String) extends BaseItem(name, description)
 
 class KeyItem(name: String, description: String, val key: Key) extends BaseItem(name, description):
-  ??? //override def onItemPickup(): Unit = Player.addKey(key)
+  override def onItemPickup(): Unit = Player.addKey(key)
+  override def onItemDrop(): Unit = Player.removeKey(key)
 
 end KeyItem
 
@@ -20,3 +21,4 @@ trait BaseItem(val name: String, val description: String):
    /** Returns a short textual representation of the item (its name, that is). */
    override def toString = this.name
    def onItemPickup() = ()
+   def onItemDrop() = ()

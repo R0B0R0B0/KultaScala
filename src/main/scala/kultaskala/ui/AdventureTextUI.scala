@@ -22,6 +22,7 @@ private class TextUI(val game: Adventure):
     while !this.game.isOver do
       this.printAreaInfo()
       this.playTurn()
+      readLine("")
     println("\n" + this.game.goodbyeMessage)
 
 
@@ -41,6 +42,7 @@ private class TextUI(val game: Adventure):
     val turnReport = this.game.playTurn(command)
     if turnReport.nonEmpty then
       println(turnReport)
+
 
 end TextUI
 

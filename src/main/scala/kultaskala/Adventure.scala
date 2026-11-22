@@ -44,7 +44,6 @@ class Adventure:
   private val destination = koti
 
   koti       .setDoors( Vector(Door(huone1), EmptyDoor, EmptyDoor, EmptyDoor) )
-
   keittio    .setDoors( Vector(Door(olohuone),EmptyDoor,EmptyDoor,Door(parveke) ))
   parveke    .setDoors( Vector(Door(makuuhuone),Door(keittio),EmptyDoor,Door(verstas, FlyingDoor)) )
   makuuhuone .setDoors( Vector(EmptyDoor,Door(olohuone),Door(parveke),EmptyDoor) )
@@ -69,7 +68,7 @@ class Adventure:
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
-  tyhjyys.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
+  koti.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
   tyhjyys.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
   tyhjyys.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
   tyhjyys.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
@@ -80,15 +79,15 @@ class Adventure:
   tyhjyys.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne."))
   //muita tavaroita: Scalaovien etsijä (key), avain (key)
 
-  lammikko.addCharacter(GameCharacter("KultaScala", NormiRepl("Ai moi!")))
-  koti.addCharacter(Vainamoinen("Väinämöinen", NormiRepl("Laulampahan teihät suohon.")))
-  koti.addCharacter(GameCharacter("ChatGPT", NormiRepl("Juuh paljon asiaa.")))
-  huone6.addCharacter(GameCharacter("Peeveli", NormiRepl("Yritäp arvaap.")))
-  koti.addCharacter(GameCharacter("Ötökkä", NormiRepl("höpötihöpöti")))
-  parveke.addCharacter(GameCharacter("Lentävä Scalakukko", NormiRepl("???")))
-  labyrintti.addCharacter(GameCharacter("Talvi", NormiRepl("???")))
-  koti.addCharacter(Ilmarinen("Ilmarinen", NormiRepl("Onkos avaimet?")))
-  keittio.addCharacter(GameCharacter("Peruna", NormiRepl("???")))
+  lammikko.addCharacter(GameCharacter("KultaScala", NormiVastaus("Ai moi!")))
+  koti.addCharacter(Vainamoinen)
+  koti.addCharacter(GameCharacter("ChatGPT", NormiVastaus("Juuh paljon asiaa.")))
+  huone6.addCharacter(GameCharacter("Peeveli", NormiVastaus("Yritäp arvaap.")))
+  koti.addCharacter(GameCharacter("Ötökkä", NormiVastaus("höpötihöpöti")))
+  parveke.addCharacter(GameCharacter("Lentävä Scalakukko", NormiVastaus("???")))
+  labyrintti.addCharacter(GameCharacter("Talvi", NormiVastaus("???")))
+  koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?")))
+  keittio.addCharacter(GameCharacter("Peruna", NormiVastaus("???")))
 
   /** The character that the player controls in the game. */
   val player = Player.getPlayer(koti)
