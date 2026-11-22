@@ -14,7 +14,7 @@ class Player:
 
   private var currentLocation = EmptyDoor.area      // gatherer: changes in relation to the previous location
   private var quitCommandGiven = false              // one-way flag
-  private val items = Map[String, Item]()
+  private val items = Map[String, BaseItem]()
   private val keys = mutable.Buffer[Key]()
 
   def setStartingArea(startingArea: Area) : Unit =
@@ -59,7 +59,7 @@ class Player:
   def examine(nimi: String) : String =
     val itemName = nimi.toLowerCase
     if has(itemName) then
-      s"Tutkit tarkasti esinettä ${items(itemName)}.\n" + items(itemName).description
+      s"Tutkit tarkasti esinettä ${items(itemName)}:\n" + items(itemName).description
     else
       "Jotta voit tutkia esinettä, sinun täytyy olla se."
 
@@ -82,10 +82,12 @@ class Player:
     val itemName = item.toLowerCase
     items.contains(itemName)
 
-  def puhu(nimi: String) =
+  def puhu(nimi: String) : String =
     val hahmonNimi = nimi.toLowerCase
     if location.containsCharacter(hahmonNimi) then
       location.hahmoLista(hahmonNimi).puhu
+    else if this.has(hahmonNimi) && items(hahmonNimi).baseCharacter.isDefined then
+      items(hahmonNimi).baseCharacter.map(_.puhu).getOrElse("what tässä on vihre: puhu kun tavara&hahmo")
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 

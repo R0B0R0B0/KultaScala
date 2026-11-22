@@ -15,7 +15,7 @@ class Area(var name: String, var description: String):
   //private val neighbors = Map[String, Area]()
 
   private val doors = Map[String, Door]()
-  private val items = Map[String, Item]()
+  private val items = Map[String, BaseItem]()
   private val characters = Map[String, BaseCharacter]()
 
   /** Returns the area that can be reached from this area by moving in the given direction. The result
@@ -25,6 +25,12 @@ class Area(var name: String, var description: String):
       case Some(door) => Door.checkDoorArea(door)
       case None => None
     }
+
+  def neighbors: String =
+    if this.doors.nonEmpty then
+      this.doors.values.map(_.area.name.toLowerCase).mkString(", ")
+    else
+      "Ympärilläsi ei ole ainuttakaan huonetta."
 
   /** Adds an exit from this area to the given area. The neighboring area is reached by moving in
     * the specified direction from this area. */
@@ -51,10 +57,10 @@ class Area(var name: String, var description: String):
     val directions : Vector[String] = Vector("pohjoinen","itä","etelä","länsi")
      doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
 
-  def addItem(item: Item) : Unit =
+  def addItem(item: BaseItem) : Unit =
     this.items.addOne(item.name.toLowerCase -> item)
 
-  def removeItem(itemName: String) : Option[Item] =
+  def removeItem(itemName: String) : Option[BaseItem] =
     items.remove(itemName.toLowerCase)
 
   def containsItem(itemName: String) : Boolean =

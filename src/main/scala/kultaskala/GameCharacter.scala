@@ -2,7 +2,7 @@ package kultaskala
 
 import scala.io.StdIn.*
 
-sealed trait BaseCharacter(val name: String, val alotusDia: DialogueNode):
+trait BaseCharacter(val name: String, val alotusDia: DialogueNode):
   override def toString = name
   def puhu: String = name + ": " + alotusDia.sisalto
 

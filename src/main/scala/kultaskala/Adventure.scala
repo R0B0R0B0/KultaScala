@@ -69,7 +69,13 @@ class Adventure:
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
-  koti.addItem(Item("Viisas kivi", "Mukanasi kulkeva tiedon lähde."))
+  val player = Player.getPlayer(koti)
+
+  def jokuhieno =
+    println(player.location)
+    this.player.location.neighbors
+
+  koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttujaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", jokuhieno)))
   tyhjyys.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
   tyhjyys.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
   tyhjyys.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
@@ -89,9 +95,6 @@ class Adventure:
   labyrintti.addCharacter(GameCharacter("Talvi", NormiVastaus("???")))
   koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?")))
   keittio.addCharacter(GameCharacter("Peruna", NormiVastaus("???")))
-
-  /** The character that the player controls in the game. */
-  val player = Player.getPlayer(koti)
 
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0

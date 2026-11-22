@@ -22,7 +22,7 @@ private class TextUI(val game: Adventure):
     while !this.game.isOver do
       this.printAreaInfo()
       this.playTurn()
-      readLine("")
+      readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
     println("\n" + this.game.goodbyeMessage)
 
 
