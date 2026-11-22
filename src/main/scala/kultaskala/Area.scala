@@ -16,7 +16,7 @@ class Area(var name: String, var description: String):
 
   private val doors = Map[String, Door]()
   private val items = Map[String, Item]()
-  private val characters = Map[String, GameCharacter]()
+  private val characters = Map[String, BaseChar]()
 
   /** Returns the area that can be reached from this area by moving in the given direction. The result
     * is returned in an `Option`; `None` is returned if there is no exit in the given direction. */
@@ -37,6 +37,19 @@ class Area(var name: String, var description: String):
     * @see [[setNeighbor]] */
   def setDoors(exits: Vector[(String,Door)]) =
     doors ++= exits
+  
+    //Ok eli tämä saattaa olla hyödyllinen tai saattaa vain tehdä vaikeammaksi lukea.
+  // Ideana olisi, että tekee annetuista ovista vain sen huonelistan, missä on edessä
+  // suunta ja toisena ovi. Tämän pitäisi tehdä siten, että myötäpäivään ja aloittaa ensimmmäisestä
+  // eli
+  // 1. North
+  // 2. East
+  // 3. South
+  // 4. West
+  // I
+  def setDoors(doors: Vector[Door]) : Vector[(String, Door)] =
+    val directions : Vector[String] = Vector("pohjoinen","itä","etelä","länsi")
+     directions.zip(doors).filter((a,b) => b != EmptyDoor)
 
   def addItem(item: Item) : Unit =
     this.items.addOne(item.name.toLowerCase -> item)
@@ -47,16 +60,16 @@ class Area(var name: String, var description: String):
   def containsItem(itemName: String) : Boolean =
     items.contains(itemName.toLowerCase)
 
-  def addCharacter(character: GameCharacter): Unit =
+  def addCharacter(character: BaseChar): Unit =
     characters.addOne(character.name.toLowerCase -> character)
 
-  def removeCharacter(charName: String): Option[GameCharacter] =
+  def removeCharacter(charName: String): Option[BaseChar] =
     characters.remove(charName.toLowerCase)
 
   def containsCharacter(charName: String): Boolean =
     characters.contains(charName.toLowerCase)
 
-  def hahmoLista = characters // öö joo huono tapa en tiiä miten tekee järkevämmin
+  def hahmoLista = this.characters // öö joo huono tapa en tiiä miten tekee järkevämmin
 
   //jos haluu tehä sen et ne hahmot liikkuu paikast toiseen nii pitää jotenki varmaa
   //käyttää näit komentoi siihe luovasti (siis add, remove...)

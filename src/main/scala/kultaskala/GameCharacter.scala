@@ -9,19 +9,26 @@ sealed trait BaseChar(val name: String, val description: String, val alotusDia: 
 
 class GameCharacter(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia)
 
-//class Vainamoinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
-  //override def puhu =
-    //Player.items.addOne( "Scalaovien etsijä" -> Item("Scalaovien etsijä", "kannettaessa ja käyttäessä näyttää salaovien sijainnit.") ) //tosin tää ei toimi koska ei välttii oo samas paikas
-    //name + ": " + alotusDia.sisalto
+class Vainamoinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
+  var antanutAvaimen: Boolean = false
+  override def puhu =
+    if !antanutAvaimen then
+      Player.addItem( "Scalaovien etsijä", Item("Scalaovien etsijä", "kannettaessa ja käyttäessä näyttää salaovien sijainnit.") ) //tosin tää ei toimi koska ei välttii oo samas paikas
+      antanutAvaimen = true
+      name + ": " + "Tässä Scalaovien etsijä (tavaroissasi). " + alotusDia.sisalto
+    else
+      name + ": " + alotusDia.sisalto
 
-//class Ilmarinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
-  //override def puhu =
-    //if Player.has("Avaimen osa 1") && Player.has("Avaimen osa 2") && Player.has("Avaimen osa 3") then
-      //Player.remove("Avaimen osa 1")
-      //Player.remove("Avaimen osa 2")
-      //Player.remove("Avaimen osa 3")
-      //Player.items.addOne( "Avain" -> Item("Avain", "avaa lukitun oven") )
-      //name + ": " + alotusDia.sisalto
+class Ilmarinen(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
+  override def puhu =
+    if Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3") then
+      Player.removeItem("avaimen osa 1")
+      Player.removeItem("avaimen osa 2")
+      Player.removeItem("avaimen osa 3")
+      Player.addItem( "Avain", Item("Avain", "avaa lukitun oven") )
+      name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia.sisalto
+    else
+      name + ": " + alotusDia.sisalto
 
 //class Peeveli(name: String, description: String, alotusDia: DialogueNode) extends BaseChar(name, description, alotusDia):
   //val sananPituus = 8
@@ -37,4 +44,3 @@ class GameCharacter(name: String, description: String, alotusDia: DialogueNode) 
 
 //sit jos kerkee ja jaksaa nii tekee ne muut puhekuplat
 //tost puhu metodist voi käytännös tulla fancympi mut muute tää alkaa olla fine
-

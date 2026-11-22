@@ -14,7 +14,6 @@ class Player:
   private var quitCommandGiven = false              // one-way flag
   private val items = Map[String, Item]()
   private val keys = Vector[Key]()
-  private val characters = location.hahmoLista
 
   def setStartingArea(startingArea: Area) : Unit =
     currentLocation = startingArea
@@ -24,7 +23,6 @@ class Player:
 
   /** Returns the player’s current location. */
   def location = this.currentLocation
-
 
   /** Attempts to move the player in the given direction. This is successful if there
     * is an exit from the player’s current location towards the direction name. Returns
@@ -83,7 +81,7 @@ class Player:
   def puhu(nimi: String) =
     val hahmonNimi = nimi.toLowerCase
     if location.containsCharacter(hahmonNimi) then
-      characters(hahmonNimi).puhu
+      location.hahmoLista(hahmonNimi).puhu
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
@@ -97,6 +95,10 @@ object Player:
   private val player = new Player
 
   def hasKey(key: Key) : Boolean = player.keys.contains(key)
+
+  def hasItem(itemName: String): Boolean = player.items.contains(itemName)
+  def addItem(itemName: String, item: Item) = player.items.addOne(itemName -> item)
+  def removeItem(itemName: String) = player.items.remove(itemName)
 
   //Should only be called once.
   def getPlayer(startingPosition: Area) : Player =
