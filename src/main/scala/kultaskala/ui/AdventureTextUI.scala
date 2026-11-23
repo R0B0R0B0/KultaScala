@@ -39,10 +39,12 @@ private class TextUI(val game: Adventure):
   def playTurn() : Boolean =
     def caseNormal(node: DialogueNode) =
       println(game.printNormalDialogue(node, game.currentSpeaker.getOrElse("Virhe")))
-      readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
+      //readLine("\n(...)")
+      game.setCurrentDialogue(node.nextNode(""), game.currentSpeaker)
 
     def caseQuestion(node: DialogueNode) =
-      println()
+      println(game.printNormalDialogue(node, game.currentSpeaker.getOrElse("Virhe")))
+      game.setCurrentDialogue(node.nextNode(readLine("Vastaa: ")), game.currentSpeaker)
 
     println()
     val command = readLine("Komento: ")
@@ -56,8 +58,8 @@ private class TextUI(val game: Adventure):
           case NormalDialogueNode => caseNormal(node)
           case QuestionDialogueNode => caseQuestion(node)
           case default => //???
-        game.setCurrentDialogue(node.nextNode, game.currentSpeaker)
-      false
+
+      true
     else
       if turnReport.nonEmpty then
         println(turnReport)

@@ -39,7 +39,7 @@ class Adventure:
   private val kaytava1  = BaseArea("Käytävä", "Olet hieman hämärässä käytävässä. ...")
   private val kaytava2  = BaseArea("Käytävä", "Olet hieman hämärässä käytävässä. ...")
 
-  private val tyhjyys     = BaseArea("", "")
+  private val tyhjyys     = EmptyArea
   private val destination = koti
 
   koti       .setDoors( Vector(Door(huone1), EmptyDoor, EmptyDoor, EmptyDoor) )
@@ -87,7 +87,7 @@ class Adventure:
   koti.addCharacter(Vainamoinen("Vainämöinen",NormiVastaus("Laulahan sinut suo'ohon"),koti)) // pitää muuttaa 2
   koti.addCharacter("ChatGPT", NormiVastaus("Juuh paljon asiaa."))
   huone6.addCharacter("Peeveli", NormiVastaus("Yritäp arvaap."))
-  koti.addCharacter("Ötökkä", NormiVastaus("höpötihöpöti"))
+  koti.addCharacter("Ötökkä", Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)"))))
   parveke.addCharacter("Lentävä Scalakukko", NormiVastaus("???"))
   //labyrintti.addCharacter("Talvi", NormiVastaus("???"))
   koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?"),koti)) //pitää muuttaa 2
