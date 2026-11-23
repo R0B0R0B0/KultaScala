@@ -1,5 +1,28 @@
 package kultaskala
 
-class Labyrinth(syvyys: Int) extends Area("", ""):
-  ???
-  
+
+import kultaskala.Labyrinth.LabyrinthInBetweenArea
+
+import scala.util.Random
+
+class Labyrinth(val depth: Int) extends Area("Labyrintin huone", "Kylmä ja lumentäyttämä huone"):
+
+  def setup(startingArea: Area) : Labyrinth =
+    LabyrinthInBetweenArea.setDoor("alkuun", Door(startingArea))
+    this.setDoorsOfLabyrinth(createDoors(startingArea))
+
+    if depth == 3 then this.addCharacter(Labyrinth.Talvi)
+    this
+
+  def createDoors(startingArea: Area): Vector[Door] =
+    if depth > 0 then
+      (Random.shuffle(Vector(Door(Labyrinth(depth - 1).setup(startingArea), LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
+    else
+      (Random.shuffle(Vector(Door(startingArea, LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
+
+
+object Labyrinth:
+  val LabyrinthInBetweenArea = BaseArea("Jossain labyrintissa","Olet menettänyt suuntavaistosi")
+  val WrongDoor = Door(LabyrinthInBetweenArea, LabyrinthMysteriousDoor)
+  val Talvi = GameCharacter("Talvi", NormiVastaus("Hyvää päivää. Ethän häiritse minua, olen lepäämässä."), EmptyDoor.area)
+

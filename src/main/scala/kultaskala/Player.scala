@@ -30,7 +30,7 @@ class Player:
     * is an exit from the player’s current location towards the direction name. Returns
     * a description of the result: "You go DIRECTION." or "You can't go DIRECTION." */
   def go(direction: String) =
-    val destination = this.location.neighbor(direction)
+    val destination : Option[Area] = this.location.neighbor(direction)
     this.currentLocation = destination.getOrElse(this.currentLocation)
     if destination.isDefined then s"Menet suuntaan $direction." else s"Et voi mennä suuntaan $direction."
 

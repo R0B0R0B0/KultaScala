@@ -10,7 +10,7 @@ import scala.util.Random
   * other, neighboring areas. An area also has a name and a description.
   * @param name         the name of the area
   * @param description  a basic description of the area (typically not including information about items) */
-class Area(var name: String, var description: String):
+trait Area(var name: String, var description: String):
 
   //private val neighbors = Map[String, Area]()
 
@@ -34,8 +34,8 @@ class Area(var name: String, var description: String):
 
   /** Adds an exit from this area to the given area. The neighboring area is reached by moving in
     * the specified direction from this area. */
-  def setDoor(direction: String, door: Door) = ???
-    //this.neighbors += direction -> neighbor
+  def setDoor(direction: String, door: Door) =
+    doors += direction -> door
 
   /** Adds exits from this area to the given areas. Calling this method is equivalent to calling
     * the `setNeighbor` method on each of the given direction–area pairs.
@@ -55,6 +55,10 @@ class Area(var name: String, var description: String):
   // I
   def setDoors(newDoors: Vector[Door]) : Unit =
     val directions : Vector[String] = Vector("pohjoinen","itä","etelä","länsi")
+     doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
+
+  def setDoorsOfLabyrinth(newDoors: Vector[Door]) : Unit =
+    val directions : Vector[String] = Vector("pohjoinen","itä","etelä","takaisin")
      doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
 
   def addItem(item: BaseItem) : Unit =
@@ -90,7 +94,7 @@ class Area(var name: String, var description: String):
     * value has the form "DESCRIPTION\nYou see here: ITEMS SEPARATED BY SPACES\n\nExits available:
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
-    def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).keys
+    def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).map((a,b) => Door.addDoorMarkings(a,b))
     val exitList = "\n\nMahdolliset reitit: " + usableDoors.mkString(", ")
     if items.isEmpty && characters.isEmpty then
       this.description + exitList

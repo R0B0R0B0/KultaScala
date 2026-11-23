@@ -8,7 +8,7 @@ trait BaseCharacter(val name: String, val alotusDia: DialogueNode, var sijainti:
   def liiku(suunta: String) = this.sijainti = this.sijainti.neighbor(suunta).getOrElse(this.sijainti)
 
 
-class GameCharacter(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia)
+class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti)
 /*
 object Vainamoinen extends GameCharacter("Väinämöinen",
   KonditionaalinenVastaus(
@@ -17,7 +17,7 @@ object Vainamoinen extends GameCharacter("Väinämöinen",
            NormiVastaus("Laulampahan teihät suohon."))
   ))
 */
-class Vainamoinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia):
+class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   var antanutAvaimen: Boolean = false
   override def puhu =
     if !antanutAvaimen then
@@ -27,7 +27,7 @@ class Vainamoinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(n
     else
       name + ": " + alotusDia
 
-class Ilmarinen(name: String, alotusDia: DialogueNode) extends BaseCharacter(name, alotusDia):
+class Ilmarinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   override def puhu =
     if Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3") then
       Player.removeItem("avaimen osa 1")
@@ -50,7 +50,7 @@ class LentavaScalaKukko(name: String, repliikki: DialogueNode, sijainti: Area) e
     else if ??? then
       ???
     else
-      repliikki.sisalto
+      repliikki.toString
 
 
 //class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):

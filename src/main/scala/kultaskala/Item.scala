@@ -16,7 +16,7 @@ class KeyItem(name: String, description: String, val key: Key) extends BaseItem(
   override def onItemDrop(): Unit = Player.removeKey(key)
 end KeyItem
 
-class CharacterItem(newName : String, description: String, dialogueNode: DialogueNode) extends BaseCharacter(newName, dialogueNode), BaseItem(newName, description):
+class CharacterItem(newName : String, description: String, dialogueNode: DialogueNode, location: Area) extends BaseCharacter(newName, dialogueNode, location), BaseItem(newName, description):
   override val name: String = newName
   override def baseCharacter: Option[BaseCharacter] = Some(this)
 

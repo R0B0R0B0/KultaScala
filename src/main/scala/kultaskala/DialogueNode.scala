@@ -1,14 +1,15 @@
 package kultaskala
 
-sealed trait DialogueNode(val sisalto: String):
-  override def toString = sisalto
+sealed trait DialogueNode(private val sisalto: String):
+  override def toString: String = sisalto
 
 class NormiVastaus(sisalto: String) extends DialogueNode(sisalto)
 
 /*
-Käyttö: banaani = MuuttujaVastaus(a => s"Joku hieno ${a}", emt mitä tähän ny haluu laittaa välii?)
+Käyttö: override def toString: String = sisalto(muuttuja)banaani = MuuttujaVastaus(a => s"Joku hieno ${a}", emt mitä tähän ny haluu laittaa välii?)
  */
-class MuuttujaVastaus(sisalto: String => String, muuttuja: => String) extends DialogueNode(sisalto(muuttuja))
+class MuuttuvaVastaus(sisalto: String => String, muuttuja: => String) extends DialogueNode("?"):
+  override def toString: String = sisalto(muuttuja)
 
 class FunktioVastaus(sisalto: String, funktionaalisuus: => Unit) extends DialogueNode(sisalto):
   override def toString: String =

@@ -28,7 +28,7 @@ private class TextUI(val game: Adventure):
 
   /** Prints out a description of the player character’s current location, as seen by the character. */
   def printAreaInfo() =
-    val area = this.player.location
+    val area: Area = this.player.location
     println("\n\n" + area.name)
     println("-" * area.name.length)
     println(area.fullDescription + "\n")

@@ -1,7 +1,7 @@
 package kultaskala
 
 /** The class `Adventure` represents text adventure games. An adventure consists of a player and
-  * a number of areas that make up the game world. It provides methods for playing the game one
+  * a number of BaseAreas that make up the game world. It provides methods for playing the game one
   * turn at a time and for checking the state of the game.
   *
   * N.B. This version of the class has a lot of “hard-coded” information that pertains to a very
@@ -13,34 +13,33 @@ class Adventure:
   /** the name of the game */
   val title = "KultaScalan seikkailut"
 
-  private val koti        = Area("Koti", "Oma koti kullan kallis. Enää puuttuu KultaScala.")
+  private val koti        = BaseArea("Koti", "Oma koti kullan kallis. Enää puuttuu KultaScala.")
 
-  private val scalepa     = Area("Scalepa", "Olet lähikaupassasi. Täällä näyttäisi olevan kaikenlaista tavaraa.")
-  private val piha        = Area("Piha", "Olet kotipihallasi. ...")
+  private val scalepa     = BaseArea("Scalepa", "Olet lähikaupassasi. Täällä näyttäisi olevan kaikenlaista tavaraa.")
+  private val piha        = BaseArea("Piha", "Olet kotipihallasi. ...")
 
-  private val makuuhuone  = Area("Makuuhuone", "Olet naapurisi makuuhuoneessa. ...")
-  private val parveke     = Area("Parveke", "Olet naapurisi parvekkeella. Taivaanrannassa näyttäisi siintävän jotain.")
-  private val keittio     = Area("Keittiö", "Olet naapurisi keittiössä. ...")
-  private val olohuone    = Area("Olohuone", "Olet naapurisi olohuoneessa. ...")
-  private val verstas     = Area("Verstas", "???")
+  private val makuuhuone  = BaseArea("Makuuhuone", "Olet naapurisi makuuhuoneessa. ...")
+  private val parveke     = BaseArea("Parveke", "Olet naapurisi parvekkeella. Taivaanrannassa näyttäisi siintävän jotain.")
+  private val keittio     = BaseArea("Keittiö", "Olet naapurisi keittiössä. ...")
+  private val olohuone    = BaseArea("Olohuone", "Olet naapurisi olohuoneessa. ...")
+  private val verstas     = BaseArea("Verstas", "???")
 
-  private val lammikko    = Area("Lammikko", "Olet lammikon äärellä. ...") //mahd jotain KultaScalasta
-  private val labyrintti  = Area("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
+  private val lammikko    = BaseArea("Lammikko", "Olet lammikon äärellä. ...") //mahd jotain KultaScalasta
+  private val labyrintti: Labyrinth = Labyrinth(5)  //BaseArea("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
   //labyrintti saattaa olla isompi
 
-  private val huone1      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone2      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone3      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone4      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone5      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone6      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
-  private val huone7      = Area("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone1      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone2      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone3      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone4      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone5      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone6      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
+  private val huone7      = BaseArea("Huone", "Olet tavallisessa huoneessa. Täällä ei ole mitään ihmeellistä.")
 
-  private val kaytava1  = Area("Käytävä", "Olet hieman hämärässä käytävässä. ...")
-  private val kaytava2  = Area("Käytävä", "Olet hieman hämärässä käytävässä. ...")
+  private val kaytava1  = BaseArea("Käytävä", "Olet hieman hämärässä käytävässä. ...")
+  private val kaytava2  = BaseArea("Käytävä", "Olet hieman hämärässä käytävässä. ...")
 
-  private val tyhjyys     = Area("", "")
-
+  private val tyhjyys     = BaseArea("", "")
   private val destination = koti
 
   koti       .setDoors( Vector(Door(huone1), EmptyDoor, EmptyDoor, EmptyDoor) )
@@ -60,22 +59,20 @@ class Adventure:
   huone7     .setDoors( Vector(Door(scalepa),EmptyDoor,EmptyDoor,Door(huone1)) )
   scalepa    .setDoors( Vector(Door(huone6),EmptyDoor,Door(huone7),EmptyDoor) )
 
-  labyrintti .setDoors( Vector(Door(tyhjyys),Door(huone3),Door(tyhjyys),Door(tyhjyys) )) //@kaikki = LabDoor (tai vastaava)
   kaytava1   .setDoors( Vector(EmptyDoor,Door(huone3),EmptyDoor,EmptyDoor) ) //huone3 = Door TAI SecretDoor
 
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(huone5),Door(kaytava2)) )
   kaytava2   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(huone4),EmptyDoor) ) //huone4 = Door TAI SecretDoor
 
+  labyrintti.setup(huone3)
+
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
-  val player = Player.getPlayer(koti)
+  val player = Player.getPlayer(huone3)
 
-  def jokuhieno =
-    println(player.location)
-    this.player.location.neighbors
 
-  koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttujaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", jokuhieno)))
+  koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
   tyhjyys.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
   tyhjyys.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
   tyhjyys.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
@@ -87,14 +84,14 @@ class Adventure:
   //muita tavaroita: Scalaovien etsijä (key), avain (key)
 
   lammikko.addCharacter("KultaScala", NormiVastaus("Ai moi!"))
-  //koti.addCharacter(Vainamoinen)
-  koti.addCharacter(GameCharacter("ChatGPT", NormiVastaus("Juuh paljon asiaa.")), koti)
-  huone6.addCharacter(GameCharacter("Peeveli", NormiVastaus("Yritäp arvaap.")), huone6)
-  koti.addCharacter(GameCharacter("Ötökkä", NormiVastaus("Moi. Tykkään scalaatista :)")))
-  parveke.addCharacter(GameCharacter("Lentävä Scalakukko", NormiVastaus("???")))
-  labyrintti.addCharacter(GameCharacter("Talvi", NormiVastaus("???")))
-  koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?")))
-  keittio.addCharacter(GameCharacter("Peruna", NormiVastaus("???")))
+  koti.addCharacter(Vainamoinen("Vainämöinen",NormiVastaus("Laulahan sinut suo'ohon"),koti)) // pitää muuttaa 2
+  koti.addCharacter("ChatGPT", NormiVastaus("Juuh paljon asiaa."))
+  huone6.addCharacter("Peeveli", NormiVastaus("Yritäp arvaap."))
+  koti.addCharacter("Ötökkä", NormiVastaus("höpötihöpöti"))
+  parveke.addCharacter("Lentävä Scalakukko", NormiVastaus("???"))
+  //labyrintti.addCharacter("Talvi", NormiVastaus("???"))
+  koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?"),koti)) //pitää muuttaa 2
+  keittio.addCharacter("Peruna", NormiVastaus("???"))
 
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0
