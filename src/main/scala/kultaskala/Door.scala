@@ -32,3 +32,4 @@ object Door:
         case LockedDoor => s"|${suunta}|"
         case LabyrinthCorrectDoor => if Player.hasKey(LabyrinthKey) then s"*${suunta}*" else suunta
         case default => suunta
+       
