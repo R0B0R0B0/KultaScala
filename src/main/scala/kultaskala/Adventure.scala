@@ -69,7 +69,7 @@ class Adventure:
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
-  val player = Player.getPlayer(huone3)
+  val player = Player.getPlayer(koti)
 
 
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
@@ -130,7 +130,30 @@ class Adventure:
       this.turnCount += 1
     outcomeReport.getOrElse(s"""Tuntematon komento: "$command".""")
 
+
+  //Tämäkään ei ole erityisen hyvä ja näin, mutta kattelee josko sitä jaksaa/ehtii tekemään kunnollisemmaksi
+  private var currentDialogueNodeOption : Option[DialogueNode] = None
+  private var currentSpeakerOption : Option[String] = None
+
+  def setCurrentDialogue(dialogueNode: Option[DialogueNode], talker: Option[String]) =
+    currentDialogueNodeOption = (dialogueNode)
+    currentSpeakerOption = (talker)
+
+  def hasDialogue = currentDialogueNodeOption.isDefined
+
+  def currentDialogueNode : Option[DialogueNode] = currentDialogueNodeOption
+  def currentSpeaker : Option[String] = currentSpeakerOption
+
+  def printNormalDialogue(dialogueNode: DialogueNode, speakerName: String): String = s"${speakerName} : ${dialogueNode.toString}"
+
+
+
 end Adventure
+
+object Adventure:
+  private val adventure = new Adventure()
+
+  def getAdventure = adventure
 
 
 

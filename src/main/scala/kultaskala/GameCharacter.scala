@@ -2,10 +2,11 @@ package kultaskala
 
 import scala.io.StdIn.*
 
-trait BaseCharacter(val name: String, val alotusDia: DialogueNode, var sijainti: Area):
+trait BaseCharacter(private val name: String, private val alotusDia: DialogueNode,private var sijainti: Area):
   override def toString = name
   def puhu: String = name + ": " + alotusDia
   def liiku(suunta: String) = this.sijainti = this.sijainti.neighbor(suunta).getOrElse(this.sijainti)
+  def getStartingDialogueNode = alotusDia
 
 
 class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti)

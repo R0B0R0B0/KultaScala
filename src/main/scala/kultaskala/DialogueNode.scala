@@ -1,20 +1,32 @@
 package kultaskala
 
-sealed trait DialogueNode(private val sisalto: String):
-  override def toString: String = sisalto
+sealed trait DialogueNodeType
+object NormalDialogueNode extends DialogueNodeType
+object QuestionDialogueNode extends DialogueNodeType
+object SilentDialogueNode extends DialogueNodeType
 
-class NormiVastaus(sisalto: String) extends DialogueNode(sisalto)
+sealed trait DialogueNode(private val dialogueNodeType: DialogueNodeType, private val sisalto: String, private val seuraava: Option[DialogueNode]):
+  override def toString: String = sisalto
+  def doesContinue : Boolean = seuraava.isDefined
+  def nextNode: Option[DialogueNode] = seuraava
+  def getDialogueNodeType = dialogueNodeType
+
+class NormiVastaus(sisalto: String, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,sisalto, seuraava)
+
+class Kysymys(sisalto: String, seuraava: Option[DialogueNode]) extends DialogueNode(QuestionDialogueNode, sisalto, seuraava)
 
 /*
 Käyttö: override def toString: String = sisalto(muuttuja)banaani = MuuttujaVastaus(a => s"Joku hieno ${a}", emt mitä tähän ny haluu laittaa välii?)
  */
-class MuuttuvaVastaus(sisalto: String => String, muuttuja: => String) extends DialogueNode("?"):
+class MuuttuvaVastaus(sisalto: String => String, muuttuja: => String, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode, "?", seuraava):
   override def toString: String = sisalto(muuttuja)
 
-class FunktioVastaus(sisalto: String, funktionaalisuus: => Unit) extends DialogueNode(sisalto):
+class FunktioVastaus(sisalto: String, funktionaalisuus: => Unit, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode, sisalto,seuraava):
   override def toString: String =
     funktionaalisuus
     super.toString
 
-class KonditionaalinenVastaus(decider: => Int ,val vaihtoehdot: Vector[DialogueNode])
-  extends DialogueNode(vaihtoehdot(decider).toString)
+//Onko tämä mitenkään tarpeellinen??
+class KonditionaalinenVastaus(decider: => Int ,val vaihtoehdot: Vector[DialogueNode], seuraava: Option[DialogueNode] = None) extends DialogueNode(SilentDialogueNode ,"kymysys",seuraava):
+  override def toString: String = vaihtoehdot(decider).toString
+

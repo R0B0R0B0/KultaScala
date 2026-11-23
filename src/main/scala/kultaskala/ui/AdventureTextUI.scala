@@ -9,7 +9,7 @@ import scala.io.StdIn.*
   * NOTE: The AdventureDraft module is not even close to being well-designed.
   * See Chapter 9.3 in the course materials. */
 @main def startAdventureTextUI() =
-  TextUI(Adventure()).run()
+  TextUI(Adventure.getAdventure).run()
 
 
 private class TextUI(val game: Adventure):
@@ -21,8 +21,7 @@ private class TextUI(val game: Adventure):
     println(this.game.welcomeMessage)
     while !this.game.isOver do
       this.printAreaInfo()
-      this.playTurn()
-      readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
+      if this.playTurn() then readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
     println("\n" + this.game.goodbyeMessage)
 
 
@@ -36,13 +35,33 @@ private class TextUI(val game: Adventure):
 
   /** Requests a command from the player, plays a game turn accordingly, and prints out a
     * report of what happened.  */
-  def playTurn() =
+  //Palauttaa true jos haluaa entterin painamisen
+  def playTurn() : Boolean =
+    def caseNormal(node: DialogueNode) =
+      println(game.printNormalDialogue(node, game.currentSpeaker.getOrElse("Virhe")))
+      readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
+
+    def caseQuestion(node: DialogueNode) =
+      println()
+
     println()
     val command = readLine("Komento: ")
     val turnReport = this.game.playTurn(command)
-    if turnReport.nonEmpty then
-      println(turnReport)
-
+    //Tämä ei todellakaan ole hyvä, mutta menköön nyt - tämä ei anna virheitä, jos kirjottaa väärin muuttujan :(( -> jos ehtii nii fiksaa
+    if command.takeWhile( _ != ' ' ).trim.toLowerCase == "puhu" then
+      if !game.hasDialogue then println("Huoneessa ei ole " + "x" + " nimistä hahmoa, jolle voisit puhua.")
+      while game.hasDialogue do
+        val node = game.currentDialogueNode.getOrElse(NormiVastaus("virhe #213456"))
+        node.getDialogueNodeType match
+          case NormalDialogueNode => caseNormal(node)
+          case QuestionDialogueNode => caseQuestion(node)
+          case default => //???
+        game.setCurrentDialogue(node.nextNode, game.currentSpeaker)
+      false
+    else
+      if turnReport.nonEmpty then
+        println(turnReport)
+      true
 
 end TextUI
 

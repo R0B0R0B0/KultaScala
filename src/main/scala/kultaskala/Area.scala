@@ -71,7 +71,7 @@ trait Area(var name: String, var description: String):
     items.contains(itemName.toLowerCase)
 
   def addCharacter(character: BaseCharacter): Unit =
-    characters.addOne(character.name.toLowerCase -> character)
+    characters.addOne(character.toString.toLowerCase -> character)
   
   def addCharacter(nimi: String, vastaus: DialogueNode) =
     characters.addOne(nimi.toLowerCase -> GameCharacter(nimi, vastaus, this))

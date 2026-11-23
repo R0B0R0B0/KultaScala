@@ -82,12 +82,17 @@ class Player:
     val itemName = item.toLowerCase
     items.contains(itemName)
 
+  //ei ihan parhaalla tavalla toteutettu tällähetkellä
   def puhu(nimi: String) : String =
     val hahmonNimi = nimi.toLowerCase
     if location.containsCharacter(hahmonNimi) then
+      val hahmo : BaseCharacter = location.hahmoLista(hahmonNimi)
+      Adventure.getAdventure.setCurrentDialogue(Some(hahmo.getStartingDialogueNode), Some(hahmo.toString))
       location.hahmoLista(hahmonNimi).puhu
     else if this.has(hahmonNimi) && items(hahmonNimi).baseCharacter.isDefined then
-      items(hahmonNimi).baseCharacter.map(_.puhu).getOrElse("what tässä on vihre: puhu kun tavara&hahmo")
+      val hahmo : BaseCharacter = items(hahmonNimi).baseCharacter.getOrElse(EmptyGameCharacter)
+      Adventure.getAdventure.setCurrentDialogue(Some(hahmo.getStartingDialogueNode), Some(hahmo.toString))
+      items(hahmonNimi).baseCharacter.map(_.puhu).getOrElse("what, tässä on vihre: puhu kun tavara&hahmo")
     else
       "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
 
