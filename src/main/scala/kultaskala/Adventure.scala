@@ -85,11 +85,13 @@ class Adventure:
   //muita tavaroita: Scalaovien etsijä (key), avain (key)
 
   lammikko.addCharacter("KultaScala", NormiVastaus("Ai moi!"))
-  koti.addCharacter(Vainamoinen(koti)) // pitää muuttaa 2
+  koti.addCharacter(Vainamoinen(koti))
   koti.addCharacter("ChatGPT", NormiVastaus("Juuh paljon asiaa."))
   huone6.addCharacter("Peeveli", NormiVastaus("Yritäp arvaap."))
   koti.addCharacter(Otokka(koti))
-  parveke.addCharacter("Lentävä Scalakukko", NormiVastaus("???"))
+
+  parveke.addCharacter(LentavaScalaKukko(parveke).setup())
+
   //labyrintti.addCharacter("Talvi", NormiVastaus("???"))
   koti.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Onkos avaimet?"),koti)) //pitää muuttaa 2
   keittio.addCharacter("Peruna", NormiVastaus("???"))

@@ -13,6 +13,8 @@ sealed trait DialogueNode(private val dialogueNodeType: DialogueNodeType, privat
 
 class NormiVastaus(sisalto: String, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,sisalto, seuraava)
 
+
+
 //class Kysymys(sisalto: String, seuraava: Option[DialogueNode]) extends DialogueNode(QuestionDialogueNode, sisalto, seuraava)
 
 /*
@@ -30,6 +32,12 @@ class FunktioVastaus(sisalto: String, funktionaalisuus: => Unit, seuraava: Optio
 class AvaimellinenVastaus(key: Key, vaihtoehto1: DialogueNode, vaihtoehto2: DialogueNode) extends DialogueNode(SilentDialogueNode,"",None):
   override def nextNode(context: String): Option[DialogueNode] = if Player.hasKey(key) then Some(vaihtoehto1) else Some(vaihtoehto2)
 
+class TavarallinenVastaus(item: Item, vaihtoehto1: DialogueNode, vaihtoehto2: DialogueNode) extends DialogueNode(SilentDialogueNode,"",None):
+  override def nextNode(context: String): Option[DialogueNode] = if Player.hasItem(item.name) then Some(vaihtoehto1) else Some(vaihtoehto2)
+
+class TavarallinenVastausNimella(itemName: String, vaihtoehto1: DialogueNode, vaihtoehto2: DialogueNode) extends DialogueNode(SilentDialogueNode,"",None):
+  override def nextNode(context: String): Option[DialogueNode] = if Player.hasItem(itemName) then Some(vaihtoehto1) else Some(vaihtoehto2)
+
 class ItemVastaus(teksti: String, item: Item, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,teksti,seuraava):
   override def toString: String =
     Player.addItem(item)
@@ -42,3 +50,4 @@ class KeyVastaus(teksti: String, key: Key, seuraava: Option[DialogueNode] = None
 
 class Kysymys(question : String ,whichOne: String => Int, val vaihtoehdot :Vector[DialogueNode]) extends DialogueNode(QuestionDialogueNode, question, None):
   override def nextNode(context: String): Option[DialogueNode] = Some(vaihtoehdot(whichOne(context)))
+
