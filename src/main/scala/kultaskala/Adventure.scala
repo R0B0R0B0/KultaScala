@@ -39,7 +39,7 @@ class Adventure:
   private val aukio       = BaseArea("Keskusaukio", "Olet kylän keskusaukealla, josta näet monet kylän rakennukset. Takanasi on leipomo, joka tuoksuu taivaalliselta \nja sivullasi näet koulun, joka on autio kesäloman vuoksi. Myös oma talosi ja lähikauppasi näkyvät.")
 
   private val kaytava1  = BaseArea("Käytävä", "Olet hieman vetoisessa ja viileässä käytävässä. On hämärää, mutta näet idässä himmeää valoa.")
-  private val kaytava2  = BaseArea("Polku", "Olet kapealla polulla tiheän ryteikön keskellä. Kuulet veden loiskunnan.")
+  private val polku  = BaseArea("Polku", "Olet kapealla polulla tiheän ryteikön keskellä. Kuulet veden loiskunnan.")
 
   private val tyhjyys     = EmptyArea
   private val destination = koti
@@ -63,8 +63,8 @@ class Adventure:
 
   kaytava1   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
 
-  lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(puisto),Door(kaytava2)) )
-  kaytava2   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
+  lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(puisto),Door(polku)) )
+  polku   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
 
   labyrintti.setup(metsa, kaytava1)
 
@@ -89,7 +89,7 @@ class Adventure:
   tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
   scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
   scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
-  kaytava2.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
+  polku.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
   keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
@@ -103,7 +103,7 @@ class Adventure:
   nPiha.addCharacter(Vainamoinen(nPiha))
   hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
   kylatalo.addCharacter(Peeveli("Peeveli", NormiVastaus("Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu."), kylatalo))
-  kaytava2.addCharacter(Otokka(kaytava2))
+  polku.addCharacter(Otokka(polku))
   parveke.addCharacter(LentavaScalaKukko(parveke).setup())
   verstas.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu."), verstas)) //pitää muuttaa 2
   keittio.addCharacter("Peruna", NormiVastaus("Moi. Tykkään tehdä erilaisia kepposia."))
