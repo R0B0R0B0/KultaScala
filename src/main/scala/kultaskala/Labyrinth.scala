@@ -7,18 +7,18 @@ import scala.util.Random
 
 class Labyrinth(val depth: Int) extends Area("Labyrintin huone", "Kylmä ja lumentäyttämä huone"):
 
-  def setup(startingArea: Area) : Labyrinth =
+  def setup(startingArea: Area, endingArea: Area) : Labyrinth =
     LabyrinthInBetweenArea.setDoor("alkuun", Door(startingArea))
-    this.setDoorsOfLabyrinth(createDoors(startingArea))
+    this.setDoorsOfLabyrinth(createDoors(startingArea, endingArea))
 
     if depth == 3 then this.addCharacter(Labyrinth.Talvi)
     this
 
-  def createDoors(startingArea: Area): Vector[Door] =
+  def createDoors(startingArea: Area, endingArea: Area): Vector[Door] =
     if depth > 0 then
-      (Random.shuffle(Vector(Door(Labyrinth(depth - 1).setup(startingArea), LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
+      (Random.shuffle(Vector(Door(Labyrinth(depth - 1).setup(startingArea, endingArea), LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
     else
-      (Random.shuffle(Vector(Door(startingArea, LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
+      (Random.shuffle(Vector(Door(endingArea, LabyrinthCorrectDoor), Labyrinth.WrongDoor, Labyrinth.WrongDoor)) ++ Vector(Door(startingArea)))
 
 
 object Labyrinth:
