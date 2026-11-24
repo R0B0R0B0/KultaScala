@@ -64,7 +64,7 @@ class Adventure:
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(huone5),Door(kaytava2)) )
   kaytava2   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(huone4),EmptyDoor) )
 
-  labyrintti.setup(huone3)
+  labyrintti.setup(huone3, kaytava1)
 
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //pohj, itä, etelä, länsi
