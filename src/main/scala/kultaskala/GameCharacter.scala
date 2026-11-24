@@ -5,9 +5,15 @@ import scala.io.StdIn.*
 trait BaseCharacter(private val name: String, private val alotusDia: DialogueNode, private var sijainti: Area):
   override def toString = name
   def puhu: String = name + ": " + alotusDia
-  def liiku(suunta: String) = this.sijainti = this.sijainti.neighbor(suunta).getOrElse(this.sijainti)
+  def moveCharacter(suunta: String) =
+    val vanhaSijainti = this.sijainti
+    val uusiSijainti = this.sijainti.naapuri(suunta).getOrElse(this.sijainti)
+    vanhaSijainti.removeCharacter(this.name)
+    uusiSijainti.addCharacter(this)
+    this.sijainti = uusiSijainti
   def getStartingDialogueNode = alotusDia
   def setStartingLocation(location: Area) = sijainti = location
+  def location = this.sijainti
 
 
 class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti)
@@ -43,21 +49,31 @@ class Ilmarinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends B
       val avain = Item("Avain", "avaa lukitun oven")
       Player.addItem( avain )
       name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia
+    else if !Player.hasItem("Avain") then
+      name + ": Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."
     else
-      name + ": " + alotusDia
+      name + ": " + alotusDia.toString
 
-class LentavaScalaKukko(name: String, repliikki: DialogueNode, sijainti: Area) extends BaseCharacter(name, repliikki, sijainti):
+class LentavaScalaKukko(name: String, repliikki: DialogueNode, alku: Area) extends BaseCharacter(name, repliikki, alku):
+  var mennytKerran = false
   override def puhu =
-    var mennytKerran = false
     if Player.hasItem("scalanmaksaöljy") && !mennytKerran then
       Player.removeItem("scalanmaksaöljy")
       Player.move("länsi")
-      this.liiku("länsi")
+      this.moveCharacter("länsi")
       mennytKerran = true
-      "Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen."
-    else if ??? then
-      ???
+      name + ": Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen."
+    else if !mennytKerran then
+      name + ": Moi. Voin lennättää sinut Ilmarisen luo, mutta haluan ensin scalanmaksaöljyä.\nSe on lempiherkkuani. Etsi se ja tule sitten juttelemaan minulle uudelleen."
     else
+      if this.location == Adventure.getAdventure.parveke then
+        this.moveCharacter("länsi")
+        Player.move("länsi")
+      else if this.location == Adventure.getAdventure.verstas then
+        this.moveCharacter("itä")
+        Player.move("itä")
+      name + ": " + repliikki.toString
+      //tässä vois olla sillee et se kysyy joo/ei kysymykseen "haluutko lentää tonne [jompaan kumpaan suuntaan]?"
       repliikki.toString
 
 val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))

@@ -19,10 +19,10 @@ class Adventure:
   private val piha        = BaseArea("Piha", "Olet kotipihallasi. ...")
 
   private val makuuhuone  = BaseArea("Makuuhuone", "Olet naapurisi makuuhuoneessa. ...")
-  private val parveke     = BaseArea("Parveke", "Olet naapurisi parvekkeella. Taivaanrannassa näyttäisi siintävän jotain.")
+  val parveke     = BaseArea("Parveke", "Olet naapurisi parvekkeella. Taivaanrannassa näyttäisi siintävän jotain.") //muokkaa gamecharacter, lentäväkalakukko
   private val keittio     = BaseArea("Keittiö", "Olet naapurisi keittiössä. ...")
   private val olohuone    = BaseArea("Olohuone", "Olet naapurisi olohuoneessa. ...")
-  private val verstas     = BaseArea("Verstas", "???")
+  val verstas     = BaseArea("Verstas", "???") //muokkaa gamecharacter, lentäväkalakukko
 
   private val lammikko    = BaseArea("Lammikko", "Olet lammikon äärellä. ...") //mahd jotain KultaScalasta
   private val labyrintti: Labyrinth = Labyrinth(5)  //BaseArea("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
@@ -55,27 +55,28 @@ class Adventure:
   huone3     .setDoors( Vector(Door(huone4),EmptyDoor,Door(huone2),Door(labyrintti)) )
   huone4     .setDoors( Vector(EmptyDoor,Door(huone5),Door(huone1, SecretDoor),Door(huone3)) )
   huone5     .setDoors( Vector(Door(lammikko, LockedDoor),Door(huone6),Door(huone7, SecretDoor),Door(huone4)) )
-  huone6     .setDoors( Vector(EmptyDoor,EmptyDoor,Door(scalepa),Door(huone5)) )
-  huone7     .setDoors( Vector(Door(scalepa),EmptyDoor,EmptyDoor,Door(huone1)) )
+  huone6     .setDoors( Vector(EmptyDoor,Door(scalepa),Door(huone7),Door(huone5)) )
+  huone7     .setDoors( Vector(Door(huone6),Door(scalepa),EmptyDoor,Door(huone1)) )
   scalepa    .setDoors( Vector(Door(huone6),EmptyDoor,Door(huone7),EmptyDoor) )
 
-  kaytava1   .setDoors( Vector(EmptyDoor,Door(huone3),EmptyDoor,EmptyDoor) ) //huone3 = Door TAI SecretDoor
+  kaytava1   .setDoors( Vector(EmptyDoor,Door(huone3),EmptyDoor,EmptyDoor) )
 
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(huone5),Door(kaytava2)) )
-  kaytava2   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(huone4),EmptyDoor) ) //huone4 = Door TAI SecretDoor
+  kaytava2   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(huone4),EmptyDoor) )
 
   labyrintti.setup(huone3)
 
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
+  //pohj, itä, etelä, länsi
   //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
-  val player = Player.getPlayer(koti)
+  val player = Player.getPlayer(parveke)
 
 
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
   tyhjyys.addItem(Item("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa."))
   tyhjyys.addItem(Item("Scalaatti", "Maistuu Ötökälle.")) //en tiiä kerrotaanko tää suoraa
-  tyhjyys.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
+  parveke.addItem(Item("Scalanmaksaöljy", "Maistuu Lentävälle Scalakukolle.")) // -*-
   tyhjyys.addItem(Item("scalaveitsi", "Pelastaa sinut kerran Peevelin kynsistä. Käytä harkiten.")) //en tiiä onko jälkimmäinen tarpeellinen
   keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne."))

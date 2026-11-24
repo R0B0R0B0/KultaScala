@@ -26,6 +26,9 @@ trait Area(var name: String, var description: String):
       case None => None
     }
 
+  def naapuri(direction: String) : Option[Area] =
+    doors.get(direction).map(_.area)
+  
   def neighbors: String =
     if this.doors.nonEmpty then
       this.doors.values.map(_.area.name.toLowerCase).mkString(", ")

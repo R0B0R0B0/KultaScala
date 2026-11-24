@@ -68,9 +68,9 @@ class Player:
     if location.containsItem(itemName) then
       items.addOne(itemName -> location.removeItem(itemName)
         .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-      "Otat esineen " + itemName + "."
+      "Otat esineen " + nimi + "."
     else
-      "Huoneessa ei ole esinettä " + itemName + "."
+      "Huoneessa ei ole esinettä " + nimi + "."
 
   def inventory: String =
     if items.nonEmpty then
@@ -94,7 +94,7 @@ class Player:
       Adventure.getAdventure.setCurrentDialogue(Some(hahmo.getStartingDialogueNode), Some(hahmo.toString))
       items(hahmonNimi).baseCharacter.map(_.puhu).getOrElse("what, tässä on vihre: puhu kun tavara&hahmo")
     else
-      "Huoneessa ei ole " + hahmonNimi + " nimistä hahmoa, jolle voisit puhua."
+      "Huoneessa ei ole " + nimi + " nimistä hahmoa, jolle voisit puhua."
 
   def help: String =
     "Tässä on hieman apuja pelin pelaamiseen."
@@ -124,7 +124,8 @@ object Player:
   def addItem(item: Item) = player.items.addOne(item.name -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
-  def move(suunta: String) = player.currentLocation = player.location.neighbor(suunta).getOrElse(player.currentLocation)
+  def move(suunta: String) = 
+    player.currentLocation = player.location.naapuri(suunta).getOrElse(player.currentLocation)
   
   //Should only be called once.
   def getPlayer(startingPosition: Area) : Player =
