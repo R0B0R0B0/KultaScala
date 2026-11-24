@@ -121,7 +121,7 @@ object Player:
   def removeKey(key: Key): Option[Key] = Some(player.keys.remove(player.keys.indexOf(key)))
 
   def hasItem(itemName: String): Boolean = player.items.contains(itemName)
-  def addItem(itemName: String, item: Item) = player.items.addOne(itemName -> item)
+  def addItem(item: Item) = player.items.addOne(item.name -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
   def move(suunta: String) = player.currentLocation = player.location.neighbor(suunta).getOrElse(player.currentLocation)

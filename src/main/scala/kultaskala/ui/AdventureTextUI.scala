@@ -46,6 +46,9 @@ private class TextUI(val game: Adventure):
       println(game.printNormalDialogue(node, game.currentSpeaker.getOrElse("Virhe")))
       game.setCurrentDialogue(node.nextNode(readLine("Vastaa: ")), game.currentSpeaker)
 
+    def silentDialogueNode(node: DialogueNode) =
+      game.setCurrentDialogue(node.nextNode(""), game.currentSpeaker)
+
     println()
     val command = readLine("Komento: ")
     val turnReport = this.game.playTurn(command)
@@ -57,7 +60,7 @@ private class TextUI(val game: Adventure):
         node.getDialogueNodeType match
           case NormalDialogueNode => caseNormal(node)
           case QuestionDialogueNode => caseQuestion(node)
-          case default => //???
+          case SilentDialogueNode => silentDialogueNode(node)
 
       true
     else

@@ -2,11 +2,12 @@ package kultaskala
 
 import scala.io.StdIn.*
 
-trait BaseCharacter(private val name: String, private val alotusDia: DialogueNode,private var sijainti: Area):
+trait BaseCharacter(private val name: String, private val alotusDia: DialogueNode, private var sijainti: Area):
   override def toString = name
   def puhu: String = name + ": " + alotusDia
   def liiku(suunta: String) = this.sijainti = this.sijainti.neighbor(suunta).getOrElse(this.sijainti)
   def getStartingDialogueNode = alotusDia
+  def setStartingLocation(location: Area) = sijainti = location
 
 
 class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti)
@@ -18,6 +19,11 @@ object Vainamoinen extends GameCharacter("Väinämöinen",
            NormiVastaus("Laulampahan teihät suohon."))
   ))
 */
+
+val vainamoisenPuheet = NormiVastaus("No päivää! Olen tässä miettinyt, että olisiko kampelana olo mukavaa.", Some(AvaimellinenVastaus(CanSeeSecretDoors,NormiVastaus("Taidan olla taikonut sinut jo. Voin taikoa sinut uudelleen jos keksin jotain uutta, mutta en sinuna odottaisi sitä."),KeyVastaus("Ota tästä muuten taikaa. Voit nähdä sillä seinien läpi *taikoo sinut*",CanSeeSecretDoors))))
+class Vainamoinen(paikka: Area) extends BaseCharacter("Väinämöinen",vainamoisenPuheet, paikka)
+
+/*
 class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   var antanutAvaimen: Boolean = false
   override def puhu =
@@ -27,14 +33,15 @@ class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends
       name + ": " + "Tässä Scalaovien etsijä (tavaroissasi). " + alotusDia
     else
       name + ": " + alotusDia
-
+*/
 class Ilmarinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   override def puhu =
     if Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3") then
       Player.removeItem("avaimen osa 1")
       Player.removeItem("avaimen osa 2")
       Player.removeItem("avaimen osa 3")
-      Player.addItem( "Avain", Item("Avain", "avaa lukitun oven") )
+      val avain = Item("Avain", "avaa lukitun oven")
+      Player.addItem( avain )
       name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia
     else
       name + ": " + alotusDia
@@ -53,6 +60,8 @@ class LentavaScalaKukko(name: String, repliikki: DialogueNode, sijainti: Area) e
     else
       repliikki.toString
 
+val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))
+class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelut, sijainti)
 
 //class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
   //val sananPituus = 8

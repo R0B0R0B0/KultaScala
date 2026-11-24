@@ -26,9 +26,19 @@ class FunktioVastaus(sisalto: String, funktionaalisuus: => Unit, seuraava: Optio
     funktionaalisuus
     super.toString
 
-//Onko tämä mitenkään tarpeellinen??
-class KonditionaalinenVastaus(decider: => Int ,val vaihtoehdot: Vector[DialogueNode], seuraava: Option[DialogueNode] = None) extends DialogueNode(SilentDialogueNode ,"kymysys",seuraava):
-  override def toString: String = vaihtoehdot(decider).toString
+//Vaihtoehtoja vain 2
+class AvaimellinenVastaus(key: Key, vaihtoehto1: DialogueNode, vaihtoehto2: DialogueNode) extends DialogueNode(SilentDialogueNode,"",None):
+  override def nextNode(context: String): Option[DialogueNode] = if Player.hasKey(key) then Some(vaihtoehto1) else Some(vaihtoehto2)
+
+class ItemVastaus(teksti: String, item: Item, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,teksti,seuraava):
+  override def toString: String =
+    Player.addItem(item)
+    super.toString
+
+class KeyVastaus(teksti: String, key: Key, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,teksti,seuraava):
+  override def toString: String =
+    Player.addKey(key)
+    super.toString
 
 class Kysymys(question : String ,whichOne: String => Int, val vaihtoehdot :Vector[DialogueNode]) extends DialogueNode(QuestionDialogueNode, question, None):
   override def nextNode(context: String): Option[DialogueNode] = Some(vaihtoehdot(whichOne(context)))
