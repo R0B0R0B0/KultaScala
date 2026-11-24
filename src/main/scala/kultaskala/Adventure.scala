@@ -24,8 +24,8 @@ class Adventure:
   private val makuuhuone  = BaseArea("Makuuhuone", "Olet naapurisi makuuhuoneessa. Huoneessa tuoksuu aavistuksen edelleen aavistuksen puhtailta lakanoilta, jotka on vaihdettu ennen naapurisi lähtöä.\nSänky on pedattu päiväpeittoineen ja seinällä on kuva naapurisi perheestä merenrannalla.")
   val parveke             = BaseArea("Parveke", "Olet naapurisi parvekkeella. Parvekkeella on pieni pöytä tuoleineen. Läntisessä taivaanrannassa näyttäisi siintävän jotain.") //muokkaa gamecharacter, lentäväkalakukko
   private val keittio     = BaseArea("Keittiö", "Olet naapurisi keittiössä. Keittiön tasoille on jo ehtinyt kertyä hienoinen kerros pölyä. Seinällä on naapurisi perheen kalenteri,\njossa näiden viikkojen kohdalla on teksti 'Loma :)'.")
-  private val olohuone    = BaseArea("Olohuone", "Olet naapurisi olohuoneessa. Olohuoneessa ???")
-  val verstas             = BaseArea("Verstas", "Olet Ilmarisen verstaassa. Verstaassa on kuuma hohkaavan sulatusuunin takia, ja seinillä roikkuu monia työkaluja.") //muokkaa gamecharacter, lentäväkalakukko
+  private val olohuone    = BaseArea("Olohuone", "Olet naapurisi olohuoneessa. Kenkähyllyssä on jäljellä vain talvisaapikkaat ja oikeallasi on sohva, jolla lojuu täyteen ruksittu pakkauslista.")
+  val verstas             = BaseArea("Verstas", "Olet Ilmarisen verstaassa. Hohkaava sulatusuuni tekee huoneesta erityisen kuuman, ja seinillä roikkuu monia työkaluja.") //muokkaa gamecharacter, lentäväkalakukko
 
   private val lammikko    = BaseArea("Lammikko", "Olet lammikon äärellä. Ympärillä on rauhallista ja kalat polskivat.") //mahd jotain KultaScalasta
   private val labyrintti: Labyrinth = Labyrinth(5)  //BaseArea("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
@@ -39,7 +39,7 @@ class Adventure:
   private val aukio       = BaseArea("Keskusaukio", "Olet kylän keskusaukealla, josta näet monet kylän rakennukset. Takanasi on leipomo, joka tuoksuu taivaalliselta \nja sivullasi näet koulun, joka on autio kesäloman vuoksi. Myös oma talosi ja lähikauppasi näkyvät.")
 
   private val kaytava1  = BaseArea("Käytävä", "Olet hieman vetoisessa ja viileässä käytävässä. On hämärää, mutta näet idässä himmeää valoa.")
-  private val kaytava2  = BaseArea("Käytävä", "Olet ???.")
+  private val kaytava2  = BaseArea("Polku", "Olet kapealla polulla tiheän ryteikön keskellä. Kuulet veden loiskunnan.")
 
   private val tyhjyys     = EmptyArea
   private val destination = koti
@@ -86,9 +86,9 @@ class Adventure:
       "Huoneessa ei ole Peeveliä, joten on turha käyttää Scalaveistä. Säästä se myöhempiä taisteluita varten."
   
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
-  tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa.", ???)) //teep
+  tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
   scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
-  scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä."))
+  scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
   kaytava2.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
   keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
