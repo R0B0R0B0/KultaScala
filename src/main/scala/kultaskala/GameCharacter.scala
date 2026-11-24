@@ -1,6 +1,8 @@
 package kultaskala
 
 import scala.io.StdIn.*
+import scala.io.Source
+
 
 trait BaseCharacter(private val name: String, private var alotusDia: DialogueNode, private var sijainti: Area):
   override def toString = name
@@ -70,7 +72,7 @@ def kukkoLentanytJoKerran(hahmo: BaseCharacter) =
         Player.move("itä")
 
 
-def lentavaScalaKukkoKeskustelu(hahmo: BaseCharacter) : DialogueNode = AvaimellinenVastaus(HasFliedKey, FunktioVastaus("Ai hei moi sinuthan minä jo tunnenkin. Haluanet lentää tuonne, joten minäpä lennätän sinut.", kukkoLentanytJoKerran(hahmo)),TavarallinenVastausNimella("scalanmaksaöljy", FunktioVastaus("Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen.", oliMaksaOljy(hahmo)), NormiVastaus("Moi. Voin lennättää sinut Ilmarisen luo, mutta haluan ensin scalanmaksaöljyä.\nSe on lempiherkkuani. Etsi se ja tule sitten juttelemaan minulle uudelleen.")))
+def lentavaScalaKukkoKeskustelu(hahmo: BaseCharacter) : DialogueNode = AvaimellinenVastaus(HasFliedKey, FunktioVastaus("Ai hei, sinuthan minä jo tunnenkin. Haluanet lentää tuonne, joten minäpä lennätän sinut.", kukkoLentanytJoKerran(hahmo)),TavarallinenVastausNimella("scalanmaksaöljy", FunktioVastaus("Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen.", oliMaksaOljy(hahmo)), NormiVastaus("Moi. Voin lennättää sinut Ilmarisen luo, mutta haluan ensin scalanmaksaöljyä.\nSe on lempiherkkuani. Etsi se ja tule sitten juttelemaan minulle uudelleen.")))
 class LentavaScalaKukko(alku: Area) extends BaseCharacter("Lentävä Scalakukko", NormiVastaus("temp"), alku):
   //Tämän voisi erittäin todennäköisesti tehdä paremmin mutta en juuri nyt keksi/muista miten se tehtäisiin
   def setup() : BaseCharacter =
@@ -80,10 +82,18 @@ class LentavaScalaKukko(alku: Area) extends BaseCharacter("Lentävä Scalakukko"
 val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))
 class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelut, sijainti)
 
-/*
-class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alotusDia):
+class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
+  val file = Source.fromFile("src/main/scala/sanasto/suomenSanasto.txt")
+  var vocabulary = Map[Int, Vector[String]]()
+  try
+    var valiVektori = Vector[String]()
+    file.getLines().foreach(n => valiVektori = valiVektori :+ n)
+    vocabulary = valiVektori.groupBy(_.length)
+  finally
+    file.close()
+
   val sananPituus = 8
-  var peli = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus))
+  var peli = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
     println("Näkyvä sana tähän mennessä: " + peli.visibleWord)
@@ -91,8 +101,13 @@ class Peeveli(name: String, alotusDia: DialogueNode) extends BaseChar(name, alot
     println("Arvatut kirjaimet tähän mennessä: " + peli.previousGuesses)
     val arvaus = readLine("Anna arvauksesi (yksi kirjain): ")
     peli = peli.guessLetter(arvaus)
-    "Sana nyt: " + peli.visibleWord
-*/
+    println("Sana nyt: " + peli.visibleWord)
+    if peli.isLost then
+      Adventure.getAdventure.peeveliHavitty = true
+    ""
+    
+    
+
 //sit jos kerkee ja jaksaa nii tekee ne muut puhekuplat
 //tost puhu metodist voi käytännös tulla fancympi mut muute tää alkaa olla fine
 

@@ -5,7 +5,7 @@ import kultaskala.Labyrinth.LabyrinthInBetweenArea
 
 import scala.util.Random
 
-class Labyrinth(val depth: Int) extends Area("Labyrintin huone", "Kylmä ja lumentäyttämä huone"):
+class Labyrinth(val depth: Int) extends Area("Labyrinttisali", "Olet koleassa ja korkeassa salissa labyrintin sisällä. Viima virtaa läpi sammalkivisen huoneen, josta joka ilmansuuntaan kulkee käytävä."):
 
   def setup(startingArea: Area, endingArea: Area) : Labyrinth =
     LabyrinthInBetweenArea.setDoor("alkuun", Door(startingArea))

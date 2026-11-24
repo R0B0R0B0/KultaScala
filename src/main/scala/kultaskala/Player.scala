@@ -61,7 +61,7 @@ class Player:
     if has(itemName) then
       s"Tutkit tarkasti esinettä ${items(itemName)}:\n" + items(itemName).description
     else
-      "Jotta voit tutkia esinettä, sinun täytyy olla se."
+      "Jotta voit tutkia esinettä, sinun täytyy olla se mukanasi."
 
   def get(nimi: String) : String =
     val itemName = nimi.toLowerCase
@@ -103,7 +103,12 @@ class Player:
     + "\n 'käytä/use [esineen nimi]' - voit käyttää esinettä sen käyttötarkoitukseen"
     + "\n\nKomennot pitää kirjoittaa perusmuodossa. Esim. 'mene pohjoinen' tai 'puhu Peeveli'. Ei ole väliä kirjoitetaanko nimet isolla vai pienellä."
 
-  def use = ""
+  def use(nimi: String): String =
+    val itemName = nimi.toLowerCase
+    if this.has(itemName) then
+      items(itemName).use
+    else
+      "Jotta voit käyttää esinettä, sinulla täytyy olla se mukanasi."
   
   
 

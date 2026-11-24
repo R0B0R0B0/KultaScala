@@ -21,9 +21,8 @@ private class TextUI(val game: Adventure):
     println(this.game.welcomeMessage)
     while !this.game.isOver do
       this.printAreaInfo()
-      if this.playTurn() then readLine("\n(Paina välilyöntiä mennäksesi eteenpäin.)")
+      if this.playTurn() then readLine("\n[Paina rivinvaihtoa päästäksesi eteenpäin]")
     println("\n" + this.game.goodbyeMessage)
-
 
   /** Prints out a description of the player character’s current location, as seen by the character. */
   def printAreaInfo() =
@@ -53,6 +52,7 @@ private class TextUI(val game: Adventure):
     val command = readLine("Komento: ")
     val turnReport = this.game.playTurn(command)
     //Tämä ei todellakaan ole hyvä, mutta menköön nyt - tämä ei anna virheitä, jos kirjottaa väärin muuttujan :(( -> jos ehtii nii fiksaa
+    //rikkoo asioit joten pakko fiksaa
     if command.takeWhile( _ != ' ' ).trim.toLowerCase == "puhu" then
       if !game.hasDialogue then println("Huoneessa ei ole " + "x" + " nimistä hahmoa, jolle voisit puhua.")
       while game.hasDialogue do

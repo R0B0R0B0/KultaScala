@@ -26,6 +26,7 @@ class Action(input: String):
       case "examine"   => Some(actor.examine(modifiers))
       case "speak"     => Some(actor.puhu(modifiers))
       case "help"      => Some(actor.help)
+      case "use"       => Some(actor.use(modifiers))
 
       case "mene"      => Some(actor.go(this.modifiers))
       case "lepää"     => Some(actor.rest())
@@ -36,6 +37,7 @@ class Action(input: String):
       case "tutki"     => Some(actor.examine(modifiers))
       case "puhu"      => Some(actor.puhu(modifiers))
       case "apua"      => Some(actor.help)
+      case "käytä"     => Some(actor.use(modifiers))
 
       case other       => None
   end execute

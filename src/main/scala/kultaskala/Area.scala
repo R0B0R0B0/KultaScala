@@ -98,7 +98,7 @@ trait Area(var name: String, var description: String):
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
     def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).map((a,b) => Door.addDoorMarkings(a,b))
-    val exitList = "\n\nMahdolliset reitit: " + usableDoors.mkString(", ")
+    val exitList = "\nMahdolliset reitit: " + usableDoors.mkString(", ")
     if items.isEmpty && characters.isEmpty then
       this.description + exitList
     else if items.isEmpty && characters.nonEmpty then

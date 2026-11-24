@@ -47,7 +47,7 @@ class GameState(val missesAllowed: Int, val previousGuesses: String, val visible
     val sanatJaljel = rykelma(parasSij)
     val nakyvaSana = this.reveal(parasSij)
     val missauksetJaljel = if this.visibleWord != nakyvaSana then this.missesAllowed else this.missesAllowed - 1
-    val arvauksetTahanMennessa = this.previousGuesses + actualGuess
+    val arvauksetTahanMennessa = this.previousGuesses + ", " + actualGuess
 
     GameState(missauksetJaljel, arvauksetTahanMennessa, nakyvaSana, sanatJaljel)
   end guessLetter
@@ -62,10 +62,3 @@ end GameState
 
 /** the character with which Peeveli signifies unrevealed letters */
 val Unrevealed = '_'
-
-//ettis sanaston
-/*
-def vocabulary =
-  val words = readFileLines("sanasto/suomenSanasto.txt").getOrElse(throw RuntimeException("Failed to load vocabulary file."))
-  words.groupBy( _.length )
- */

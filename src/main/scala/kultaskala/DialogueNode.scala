@@ -11,7 +11,7 @@ sealed trait DialogueNode(private val dialogueNodeType: DialogueNodeType, privat
   def nextNode(context: String): Option[DialogueNode] = seuraava
   def getDialogueNodeType = dialogueNodeType
 
-class NormiVastaus(sisalto: String, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode,sisalto, seuraava)
+class NormiVastaus(sisalto: String, seuraava: Option[DialogueNode] = None) extends DialogueNode(NormalDialogueNode, sisalto, seuraava)
 
 
 
