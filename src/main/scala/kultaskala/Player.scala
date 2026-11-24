@@ -111,8 +111,6 @@ class Player:
     else
       "Jotta voit käyttää esinettä, sinulla täytyy olla se mukanasi."
   
-  
-
   /** Returns a brief description of the player’s state, for debugging purposes. */
   override def toString = "Olet huoneessa " + this.location.name
 

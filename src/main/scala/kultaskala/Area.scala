@@ -85,10 +85,7 @@ trait Area(var name: String, var description: String):
   def containsCharacter(charName: String): Boolean =
     characters.contains(charName.toLowerCase)
 
-  def hahmoLista = this.characters // öö joo huono tapa en tiiä miten tekee järkevämmin
-
-  //jos haluu tehä sen et ne hahmot liikkuu paikast toiseen nii pitää jotenki varmaa
-  //käyttää näit komentoi siihe luovasti (siis add, remove...)
+  def hahmoLista = this.characters
 
   /** Returns a multi-line description of the area as a player sees it. This includes a basic
     * description of the area as well as information about exits and items. If there are no

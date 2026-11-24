@@ -58,12 +58,12 @@ class Ilmarinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends B
     else
       name + ": " + alotusDia.toString
 
-def oliMaksaOljy(hahmo: BaseCharacter) =
+private def oliMaksaOljy(hahmo: BaseCharacter) =
       Player.addKey(HasFliedKey)
       Player.removeItem("scalanmaksaöljy")
       Player.move("länsi")
       hahmo.moveCharacter("länsi")
-def kukkoLentanytJoKerran(hahmo: BaseCharacter) =
+private def kukkoLentanytJoKerran(hahmo: BaseCharacter) =
      if hahmo.location == Adventure.getAdventure.parveke then
         hahmo.moveCharacter("länsi")
         Player.move("länsi")
