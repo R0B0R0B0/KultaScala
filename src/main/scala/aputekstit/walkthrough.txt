@@ -1,0 +1,21 @@
+KultaScalan seikkailut - Walkthrough
+
+Pelin läpäistäksesi sinun täytyy:
+1. löytää KultaScala ja saada se vietyä kotiin
+2. olla häviämättä Peevelille
+
+
+1. KultaScala
+Jotta voit löytää KultaScalan, sinun täytyy löytää seuraavat tavarat:
+- avaimen osa 1: Scalepa
+- avaimen osa 2: käytävä 1 *
+- avaimen osa 3: makuuhuone
+- scalanmaksaöljy: Scalepa
+- KultaScalan malja: keittiö
+
+* vaatii labyrintin läpikulkemisen: ???
+
+Kun sinulla on avaimen osat ja scalanmaksaöljy, mene puhumaan Lentävälle Scalakukolle, joka vie sinut verstaaseen Ilmarisen luokse. Jutellessasi Ilmariselle, hän antaa korjatun avaimen. Seuraavaksi mene lammelle avaimen avulla ja hae KultaScala (tarvitset tähän KultaScalan maljan). Tämän jälkeen mene kotiin. Olet voittanut.
+
+2. Peeveli
+Peeveli on vihollisesi. Joka kerta, kun törmäät siihen, täytyy sinun arvata yksi kirjain eräänlaisesta hirsipuusta (aikaisempi kurssitehtävä). Koska tämä on hyvin vaikeaa ja sinulla on viisi kertaa arvata, todennäköisesti lähes jokainen kerta vie sinulta "elämän". Jos häviät (arvaat väärin viisi kertaa) Peevelille, häviät pelin. Välttele siis sitä.

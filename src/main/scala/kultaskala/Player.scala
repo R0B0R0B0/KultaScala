@@ -98,10 +98,11 @@ class Player:
 
   def help: String =
     "Tässä on hieman apuja pelin pelaamiseen."
-    + "\nPelissä on seuraavia komentoja: "
+    + "\nPelissä on seuraavia uusia komentoja: "
     + "\n 'puhu/speak [hahmon nimi]' - voit jutella henkilöille (näkyvät ruudulla, jos ovat huoneessa)"
     + "\n 'käytä/use [esineen nimi]' - voit käyttää esinettä sen käyttötarkoitukseen"
     + "\n\nKomennot pitää kirjoittaa perusmuodossa. Esim. 'mene pohjoinen' tai 'puhu Peeveli'. Ei ole väliä kirjoitetaanko nimet isolla vai pienellä."
+    + "\nKomennot toimivat niin suomeksi kuin englanniksi, mutta (hahmojen ja tavaroiden) nimet ovat suomeksi."
 
   def use(nimi: String): String =
     val itemName = nimi.toLowerCase

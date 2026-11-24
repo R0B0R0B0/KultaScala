@@ -15,6 +15,8 @@ class Adventure:
   /** the name of the game */
   val title = "KultaScalan seikkailut"
 
+  //ALUEET//
+  
   private val koti        = BaseArea("Koti", "Oma koti kullan kallis. Kotona on rauhallista ja kaikki näyttäisi olevan paikallaan. Paitsi KultaScala.")
 
   private val scalepa     = BaseArea("Scalepa", "Olet lähikaupassasi. Täältä löytyy koko kylän tarpeet ja tänne tulet aina tekemään ostoksesi.")
@@ -27,7 +29,6 @@ class Adventure:
 
   private val lammikko    = BaseArea("Lammikko", "Olet lammikon äärellä. Ympärillä on rauhallista ja kalat polskivat.") //mahd jotain KultaScalasta
   private val labyrintti: Labyrinth = Labyrinth(5)  //BaseArea("Scalainen labyrintti", "Olet scalaisessa labyrintissä. Osaatko kulkea sokkelon läpi?")
-  //labyrintti saattaa olla isompi
 
   private val piha        = BaseArea("Piha", "Olet kotipihallasi talosi edessä. Piha näyttää melko hyvin hoidetulta ja oikein viihtyisältä.")
   private val nPiha       = BaseArea("Naapurin piha", "Olet naapurisi talon edessä hänen pihallaan. Piha näyttää vähän ylikasvaneelta, koska naapurisi on ollut\npitkällä lomamatkalla eikä siten joutanut hoitamaan pihaansa. Heti naapurisi talosta länteen alkaa sankka metsä.")
@@ -69,10 +70,11 @@ class Adventure:
 
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //pohj, itä, etelä, länsi
-  //mietin oisko mahollista tehä toi setDoors ja makeDoorsList yhtee?
 
   val player = Player.getPlayer(koti)
 
+  //TAVARAT//
+  
   def scalaVeitsiFunktio: String =
     if player.location.containsCharacter("Peeveli") then
       player.location.removeCharacter("Peeveli")
@@ -82,19 +84,22 @@ class Adventure:
       "Pääsit Scalaveitsen avulla Peevelin kynsistä. Onnea!\nValittavasti veitsi murtui kamppailussa ja et voi käyttää sitä enää."
     else
       "Huoneessa ei ole Peeveliä, joten on turha käyttää Scalaveistä. Säästä se myöhempiä taisteluita varten."
-
+  
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
   tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa.", ???)) //teep
-  tyhjyys.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
-  parveke.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä."))
-  tyhjyys.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut kerran (!) Peevelin kynsistä.", scalaVeitsiFunktio))//en tiiä onko jälkimmäinen tarpeellinen
+  scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
+  scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä."))
+  kaytava2.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
   keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
-  tyhjyys.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
+  makuuhuone.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   lammikko.addItem(CharacterItem("KultaScala", "Oma tärkeä kultakalasi KultaScala!", NormiVastaus("Ai moi! Lähdin seikkailulle"), lammikko))
   //muita tavaroita: Scalaovien etsijä (key), avain (key)
 
+  
+  //HAHMOT//
+  
   nPiha.addCharacter(Vainamoinen(nPiha))
   hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
   kylatalo.addCharacter(Peeveli("Peeveli", NormiVastaus("Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu."), kylatalo))

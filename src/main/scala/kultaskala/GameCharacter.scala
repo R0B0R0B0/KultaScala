@@ -105,9 +105,5 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     if peli.isLost then
       Adventure.getAdventure.peeveliHavitty = true
     ""
-    
-    
-
-//sit jos kerkee ja jaksaa nii tekee ne muut puhekuplat
-//tost puhu metodist voi käytännös tulla fancympi mut muute tää alkaa olla fine
+end Peeveli
 
