@@ -61,7 +61,6 @@ private class TextUI(val game: Adventure):
           case NormalDialogueNode => caseNormal(node)
           case QuestionDialogueNode => caseQuestion(node)
           case SilentDialogueNode => silentDialogueNode(node)
-
       true
     else
       if turnReport.nonEmpty then

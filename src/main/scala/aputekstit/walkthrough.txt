@@ -12,9 +12,10 @@ Jotta voit löytää KultaScalan, sinun täytyy löytää seuraavat tavarat:
 - avaimen osa 3: Ötökkä **
 - scalanmaksaöljy: Scalepa
 - KultaScalan malja: keittiö
-- scalaatti: ???
+- scalaatti: Scalepa
+- Viisas kivi: koti
 
-* vaatii labyrintin läpikulkemisen: ???
+* vaatii labyrintin läpikulkemisen: puhu Viisaalle kivelle. Se kertoo suunnan (jäljelle jäävä suunta). Lisäksi labyrintissä on Talvi, jolle puhuessa saa näkyviin lopun labyrintin oikeat reitit (merkitty tähdellä). Labyrintin päässä (käytävä) avaimen osa 2.
 ** Ötökkä haluaa scalaatin. Kun sinulla on scalaatti, puhu Ötökälle ja saat avaimen osan 3.
 
 Kun sinulla on avaimen osat ja scalanmaksaöljy, mene puhumaan Lentävälle Scalakukolle, joka vie sinut verstaaseen Ilmarisen luokse. Jutellessasi Ilmariselle, hän antaa korjatun avaimen. Seuraavaksi mene lammelle avaimen avulla ja hae KultaScala (tarvitset tähän KultaScalan maljan). Tämän jälkeen mene kotiin. Olet voittanut.

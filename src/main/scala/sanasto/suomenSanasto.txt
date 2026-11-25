@@ -2434,7 +2434,6 @@ apuverbi
 apuviiva
 apuvoima
 apuväline
-A-pylväs
 arabeski
 arabi
 arabia
@@ -91705,7 +91704,6 @@ yläviistoon
 yläviistossa
 ylävirta
 ylävä
-ylä-ääni
 ylös
 ylösalainen
 ylösalaisin

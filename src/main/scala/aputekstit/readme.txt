@@ -21,4 +21,3 @@ Pelissä on seuraavat komennot:
   apua/help              - saat lisäohjeita
 
 Voit käyttää suomen tai englannin kielisiä komentoja, ja se pitää olla kirjoitettu pienellä. Täsmenne (tavara, hahmo, suunta) pitää olla suomeksi ja perusmuodossa, mutta kirjainkoolla (isoilla tai pieneillä kirjaimilla) ei ole väliä.
-

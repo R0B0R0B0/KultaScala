@@ -38,8 +38,8 @@ class Adventure:
   private val kylatalo    = BaseArea("Kylätalo", "Olet kyläntalon edustalla. Tämä on kylä tärkein rakennus, jossa järjestetään niin tapahtumia kuin äänestetään vaaleissa.")
   private val aukio       = BaseArea("Keskusaukio", "Olet kylän keskusaukealla, josta näet monet kylän rakennukset. Takanasi on leipomo, joka tuoksuu taivaalliselta \nja sivullasi näet koulun, joka on autio kesäloman vuoksi. Myös oma talosi ja lähikauppasi näkyvät.")
 
-  private val kaytava1  = BaseArea("Käytävä", "Olet hieman vetoisessa ja viileässä käytävässä. On hämärää, mutta näet idässä himmeää valoa.")
-  private val polku  = BaseArea("Polku", "Olet kapealla polulla tiheän ryteikön keskellä. Kuulet veden loiskunnan.")
+  private val kaytava     = BaseArea("Käytävä", "Olet hieman vetoisessa ja viileässä käytävässä. On hämärää, mutta näet idässä himmeää valoa.")
+  private val polku       = BaseArea("Polku", "Olet kapealla polulla tiheän ryteikön keskellä. Kuulet veden loiskunnan.")
 
   private val tyhjyys     = EmptyArea
   private val destination = koti
@@ -66,8 +66,8 @@ class Adventure:
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(puisto),Door(polku)) )
   polku      .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
 
-  labyrintti .setup(metsa, kaytava1)
-  kaytava1   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
+  labyrintti .setup(metsa, kaytava)
+  kaytava   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
 
   //PELAAJAN SIJAINTI//
 
@@ -104,13 +104,13 @@ class Adventure:
   polku.addItem(KayttoItem("scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
   keittio.addItem(KayttoItem("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi (kun löydät KultaScalan, niin käytä maljaa).", kulhoFunktio))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
-  kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
+  kaytava.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   lammikko.addItem(CharacterItem("KultaScala", "Oma tärkeä kultakalasi KultaScala!", NormiVastaus("Ai moi! Lähdin seikkailulle"), lammikko))
   
   //HAHMOT//
   
   nPiha.addCharacter(Vainamoinen(nPiha))
-  hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
+  aukio.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
   metsa.addCharacter(Peeveli("Peeveli", NormiVastaus("Hehheh nähdään taas pian..."), metsa)) //Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu
   hautausmaa.addCharacter(Otokka(hautausmaa))
   parveke.addCharacter(LentavaScalaKukko(parveke).setup())
@@ -147,7 +147,6 @@ class Adventure:
         "Luovuttaja!")
       + "\n\n-----"
 
-
   /** Plays a turn by executing the given in-game command, such as “go west”. Returns a textual
     * report of what happened, or an error message if the command was unknown. In the latter
     * case, no turns elapse. */
@@ -157,7 +156,6 @@ class Adventure:
     if outcomeReport.isDefined then
       this.turnCount += 1
     outcomeReport.getOrElse(s"""Tuntematon komento: "$command".""")
-
 
   //Tämäkään ei ole erityisen hyvä ja näin, mutta kattelee josko sitä jaksaa/ehtii tekemään kunnollisemmaksi
   private var currentDialogueNodeOption : Option[DialogueNode] = None
@@ -174,13 +172,10 @@ class Adventure:
 
   def printNormalDialogue(dialogueNode: DialogueNode, speakerName: String): String = s"${speakerName} : ${dialogueNode.toString}"
 
-
-
 end Adventure
 
 object Adventure:
   private val adventure = new Adventure()
-
   def getAdventure = adventure
 
 
