@@ -44,6 +44,8 @@ class Adventure:
   private val tyhjyys     = EmptyArea
   private val destination = koti
 
+  //ALUEET SUHTEESSA TOISIINSA//
+
   koti       .setDoors( Vector(Door(piha), EmptyDoor, EmptyDoor, EmptyDoor) )
 
   keittio    .setDoors( Vector(Door(olohuone),EmptyDoor,EmptyDoor,Door(parveke) ))
@@ -61,15 +63,13 @@ class Adventure:
   aukio        .setDoors( Vector(Door(kylatalo),Door(scalepa),EmptyDoor,Door(piha)) )
   scalepa      .setDoors( Vector(Door(kylatalo),EmptyDoor,Door(aukio),EmptyDoor) )
 
-  kaytava1   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
-
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(puisto),Door(polku)) )
   polku   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
 
   labyrintti.setup(metsa, kaytava1)
+  kaytava1   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
 
-  //setDoors( Vector(Door(),Door(),Door(),Door()) )
-  //pohj, itä, etelä, länsi
+  //PELAAJAN SIJAINTI//
 
   val player = Player.setupPlayer(koti)
 
@@ -100,8 +100,6 @@ class Adventure:
   kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   makuuhuone.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   lammikko.addItem(CharacterItem("KultaScala", "Oma tärkeä kultakalasi KultaScala!", NormiVastaus("Ai moi! Lähdin seikkailulle"), lammikko))
-  //muita tavaroita: Scalaovien etsijä (key), avain (key)
-
   
   //HAHMOT//
   
@@ -113,11 +111,12 @@ class Adventure:
   verstas.addCharacter(Ilmarinen(verstas))
   keittio.addCharacter("Peruna", NormiVastaus("Moi. Tykkään tehdä erilaisia kepposia."))
 
+  //PELIN TAUSTOJA//
+
   /** The number of turns that have passed since the start of the game. */
   var turnCount = 0
   /** The maximum number of turns that this adventure game allows before time runs out. */
   val timeLimit = 80
-
 
   /** Determines if the adventure is complete, that is, if the player has won. */
   def isComplete = this.player.location == this.destination && player.has("KultaScala")
@@ -128,7 +127,7 @@ class Adventure:
   def isOver = this.isComplete || this.player.hasQuit || peeveliHavitty
 
   /** Returns a message that is to be displayed to the player at the beginning of the game. */
-  def welcomeMessage = "\nOlet kotonasi, mutta huomaat, että lemmikkikultakalasi KultaScala on kadonnut!\nKultaScala on sinulle hyvin tärkeä etkä selviä ilman sitä. Siksi on tärkeää löytää se nopeasti.\nKannattaa varoa kuitenkin vaaroja matkan varrella. Erityisesti eräs huijaava sanataituri kannattaa kiertää kaukaa.\n\nApua saat aina komennolla apua/help."
+  def welcomeMessage = "\nOlet kotonasi, mutta huomaat, että lemmikkikultakalasi KultaScala on kadonnut!\nKultaScala on sinulle hyvin tärkeä etkä selviä ilman sitä. Siksi on tärkeää löytää se nopeasti ja tuoda kotiin.\nKannattaa varoa kuitenkin vaaroja matkan varrella. Erityisesti eräs huijaava sanataituri kannattaa kiertää kaukaa.\n\nApua saat aina komennolla apua/help."
 
   /** Returns a message that is to be displayed to the player at the end of the game. The message
     * will be different depending on whether the player has completed their quest. */
