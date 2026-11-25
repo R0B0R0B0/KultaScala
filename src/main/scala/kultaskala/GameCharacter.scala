@@ -33,24 +33,8 @@ class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) exten
 val vainamoisenPuheet = NormiVastaus("No päivää! Olen tässä miettinyt, että olisiko kampelana olo mukavaa.", Some(AvaimellinenVastaus(CanSeeSecretDoors,NormiVastaus("Taidan olla taikonut sinut jo. Voin taikoa sinut uudelleen jos keksin jotain uutta, mutta en sinuna odottaisi sitä."),KeyVastaus("Ota tästä muuten taikaa. Voit nähdä sillä seinien läpi *taikoo sinut*",CanSeeSecretDoors))))
 class Vainamoinen(paikka: Area) extends BaseCharacter("Väinämöinen",vainamoisenPuheet, paikka)
 
-/*
-class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
-  var antanutAvaimen: Boolean = false
-  override def puhu =
-    if !antanutAvaimen then
-      Player.addItem( "Scalaovien etsijä", Item("Scalaovien etsijä", "kannettaessa ja käyttäessä näyttää salaovien sijainnit.") ) //tosin tää ei toimi koska ei välttii oo samas paikas
-      antanutAvaimen = true
-      name + ": " + "Tässä Scalaovien etsijä (tavaroissasi). " + alotusDia
-    else
-      name + ": " + alotusDia
+//ILMARINEN//
 
-object Vainamoinen extends GameCharacter("Väinämöinen",
-  KonditionaalinenVastaus(
-    if Player.hasKey(CanSeeSecretDoors) then 1 else 0,
-    Vector(FunktioVastaus("Tässä Scalaovien etsijä. Nyt voit nähdä salaisia Scalaovia ja mennä niistä läpi.", Player.addKey(CanSeeSecretDoors)),
-           NormiVastaus("Laulampahan teihät suohon."))
-  ))
-*/
 def ilmarinenTakoo() =
       Player.removeItem("avaimen osa 1")
       Player.removeItem("avaimen osa 2")
