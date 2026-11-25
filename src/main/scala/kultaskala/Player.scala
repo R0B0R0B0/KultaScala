@@ -109,6 +109,7 @@ class Player:
     + "\n 'käytä/use [esineen nimi]' - voit käyttää esinettä sen käyttötarkoitukseen"
     + "\n\nKomennot pitää kirjoittaa perusmuodossa. Esim. 'mene pohjoinen' tai 'puhu Peeveli'. Ei ole väliä kirjoitetaanko nimet isolla vai pienellä."
     + "\nKomennot toimivat niin suomeksi kuin englanniksi, mutta (hahmojen ja tavaroiden) nimet ovat suomeksi."
+    + "\nJos ilmansuunnissa on sanan ympärillä merkkejä (kuten sulkuja tai tähtiä), älä kirjoita niitä."
 
   def use(nimi: String): String =
     val itemName = nimi.toLowerCase
