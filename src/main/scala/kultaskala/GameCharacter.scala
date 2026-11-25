@@ -55,10 +55,8 @@ def ilmarinenTakoo() =
       Player.removeItem("avaimen osa 1")
       Player.removeItem("avaimen osa 2")
       Player.removeItem("avaimen osa 3")
-      val avain = Item("Avain", "avaa lukitun oven")
+      val avain = KeyItem("Avain", "avaa lukitun oven", DoorKey)
       Player.addItem( avain )
-
-
 
 val ilmarinenKeskustelut = SilentIfVastaus(if (Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3")) then 0 else if Player.hasItem("Avain") then 1 else 0, Vector(FunktioVastaus("Tässä korjattu avain (tavaroissasi).", ilmarinenTakoo()), NormiVastaus("Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."), NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu.")))
 class Ilmarinen(sijainti: Area) extends BaseCharacter("Ilmarinen", ilmarinenKeskustelut, sijainti)
@@ -107,7 +105,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     file.close()
 
   val sananPituus = 8
-  var peli = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
+  var peli: GameStateOfficial = GameStateOfficial(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
     println("Kiäh kiäh vastaappa tähän. Jos sinä häviät niin minä syön sinut ja häviät pelin hih hih hiii.")
@@ -116,7 +114,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     println("Arvatut kirjaimet tähän mennessä: " + peli.previousGuesses)
     val arvaus = readLine("Anna arvauksesi (yksi kirjain): ")
     val arvauksiaJaljella = peli.missesAllowed
-    peli = peli.guessLetter(arvaus)
+    peli = peli.guessLetter(if arvaus.toCharArray.length > 0 then arvaus.toCharArray.apply(0) else ' ')
     if arvauksiaJaljella > peli.missesAllowed then println("VÄÄRIN")
     println("Sana nyt: " + peli.visibleWord)
     Adventure.getAdventure.peeveliSiirtyma()

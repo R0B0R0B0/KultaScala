@@ -69,19 +69,12 @@ class Player:
   def get(nimi: String) : String =
     val itemName = nimi.toLowerCase
     if location.containsItem(itemName) then
-      if itemName == "kultascala" then
-        if has("KultaScalan malja") then
+       if itemName == "kultascala" then "Et voi ottaa kultascalaa käsilläsi"
+       else
           items.addOne(itemName -> location.removeItem(itemName)
-          .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-          items.remove("kultascalan malja")
-          s"Laitoit KultaScalan maljaan. Nyt voitte lähteä yhdessä kotiin!"
-        else
-          s"Sinulla ei ole mitään mihin KultaScalan voisi laittaa."
-      else
-        items.addOne(itemName -> location.removeItem(itemName)
-          .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-        items(itemName).onItemPickup()
-        "Otat esineen " + nimi + "."
+            .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
+          items(itemName).onItemPickup()
+          "Otat esineen " + nimi + "."
     else
       "Huoneessa ei ole esinettä " + nimi + "."
 
@@ -138,7 +131,9 @@ object Player:
   def removeKey(key: Key): Option[Key] = Some(player.keys.remove(player.keys.indexOf(key)))
 
   def hasItem(itemName: String): Boolean = player.items.contains(itemName)
-  def addItem(item: BaseItem) = player.items.addOne(item.name -> item)
+  def addItem(item: BaseItem) =
+    item.onItemPickup()
+    player.items.addOne(item.name -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
   def move(suunta: String) = 

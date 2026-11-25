@@ -89,13 +89,21 @@ class Adventure:
       "Huoneessa ei ole Peeveliä, joten on turha käyttää Scalaveistä. Säästä se myöhempiä taisteluita varten."
 
 
+  def kulhoFunktio : String =
+    if Player.getPlayerLocation.containsItem("kultascala") then
+       Player.addItem(Player.getPlayerLocation.removeItem("kultascala")
+          .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
+          s"Laitoit KultaScalan maljaan. Nyt voitte lähteä yhdessä kotiin!"
+    else
+      "Et voi käyttää kulhoa mihinkään tässä huoneessa"
+
 
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
   //tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
   scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
   scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
   polku.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
-  keittio.addItem(Item("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi."))
+  keittio.addItem(KayttoItem("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi.", kulhoFunktio))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   makuuhuone.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
@@ -107,7 +115,7 @@ class Adventure:
   
   nPiha.addCharacter(Vainamoinen(nPiha))
   hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
-  kylatalo.addCharacter(Peeveli("Peeveli", NormiVastaus("Hehheh nähdään taas pian..."), kylatalo)) //Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu
+  metsa.addCharacter(Peeveli("Peeveli", NormiVastaus("Hehheh nähdään taas pian..."), metsa)) //Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu
   polku.addCharacter(Otokka(polku))
   parveke.addCharacter(LentavaScalaKukko(parveke).setup())
   verstas.addCharacter(Ilmarinen(verstas))
@@ -120,7 +128,7 @@ class Adventure:
 
 
   /** Determines if the adventure is complete, that is, if the player has won. */
-  def isComplete = this.player.location == this.destination && player.has("KultaScala")
+  def isComplete = this.player.location == this.destination && player.has("kultascala")
 
   var peeveliHavitty = false
 
