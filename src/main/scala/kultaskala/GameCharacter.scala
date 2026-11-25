@@ -8,6 +8,7 @@ trait BaseCharacter(private val name: String, private var alotusDia: DialogueNod
   override def toString = name
   def puhu: String = name + ": " + alotusDia
   def moveCharacterTowards(suunta: String) =
+    val vanhaSijainti = this.sijainti
     val uusiSijainti = this.sijainti.naapuri(suunta).getOrElse(this.sijainti)
     moveCharacter(uusiSijainti)
 
@@ -23,16 +24,11 @@ trait BaseCharacter(private val name: String, private var alotusDia: DialogueNod
   //en keksinyt parempaa tapaa tehdä gamecharactereiden konrtruktoriessa asioita silloin ku vaativat viittauksian itseensä
   def setAloitusDia(dialogueNode: DialogueNode) = alotusDia = dialogueNode
 
+//PERUSHAHMOT//
 
 class GameCharacter(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti)
-/*
-object Vainamoinen extends GameCharacter("Väinämöinen",
-  KonditionaalinenVastaus(
-    if Player.hasKey(CanSeeSecretDoors) then 1 else 0,
-    Vector(FunktioVastaus("Tässä Scalaovien etsijä. Nyt voit nähdä salaisia Scalaovia ja mennä niistä läpi.", Player.addKey(CanSeeSecretDoors)),
-           NormiVastaus("Laulampahan teihät suohon."))
-  ))
-*/
+
+//VÄINÄMÖINEN//
 
 val vainamoisenPuheet = NormiVastaus("No päivää! Olen tässä miettinyt, että olisiko kampelana olo mukavaa.", Some(AvaimellinenVastaus(CanSeeSecretDoors,NormiVastaus("Taidan olla taikonut sinut jo. Voin taikoa sinut uudelleen jos keksin jotain uutta, mutta en sinuna odottaisi sitä."),KeyVastaus("Ota tästä muuten taikaa. Voit nähdä sillä seinien läpi *taikoo sinut*",CanSeeSecretDoors))))
 class Vainamoinen(paikka: Area) extends BaseCharacter("Väinämöinen",vainamoisenPuheet, paikka)
@@ -47,6 +43,13 @@ class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends
       name + ": " + "Tässä Scalaovien etsijä (tavaroissasi). " + alotusDia
     else
       name + ": " + alotusDia
+
+object Vainamoinen extends GameCharacter("Väinämöinen",
+  KonditionaalinenVastaus(
+    if Player.hasKey(CanSeeSecretDoors) then 1 else 0,
+    Vector(FunktioVastaus("Tässä Scalaovien etsijä. Nyt voit nähdä salaisia Scalaovia ja mennä niistä läpi.", Player.addKey(CanSeeSecretDoors)),
+           NormiVastaus("Laulampahan teihät suohon."))
+  ))
 */
 def ilmarinenTakoo() =
       Player.removeItem("avaimen osa 1")
@@ -59,6 +62,8 @@ def ilmarinenTakoo() =
 
 val ilmarinenKeskustelut = SilentIfVastaus(if (Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3")) then 0 else if Player.hasItem("Avain") then 1 else 0, Vector(FunktioVastaus("Tässä korjattu avain (tavaroissasi).", ilmarinenTakoo()), NormiVastaus("Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."), NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu.")))
 class Ilmarinen(sijainti: Area) extends BaseCharacter("Ilmarinen", ilmarinenKeskustelut, sijainti)
+
+//LENTÄVÄ SCALAKUKKO//
 
 private def oliMaksaOljy(hahmo: BaseCharacter) =
       Player.addKey(HasFliedKey)
@@ -73,13 +78,14 @@ private def kukkoLentanytJoKerran(hahmo: BaseCharacter) =
         hahmo.moveCharacterTowards("itä")
         Player.move("itä")
 
-
-def lentavaScalaKukkoKeskustelu(hahmo: BaseCharacter) : DialogueNode = AvaimellinenVastaus(HasFliedKey, FunktioVastaus("Ai hei, sinuthan minä jo tunnenkin. Haluanet lentää tuonne, joten minäpä lennätän sinut.", kukkoLentanytJoKerran(hahmo)),TavarallinenVastausNimella("scalanmaksaöljy", FunktioVastaus("Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen.", oliMaksaOljy(hahmo)), NormiVastaus("Moi. Voin lennättää sinut Ilmarisen luo, mutta haluan ensin scalanmaksaöljyä.\nSe on lempiherkkuani. Etsi se ja tule sitten juttelemaan minulle uudelleen.")))
+def lentavaScalaKukkoKeskustelu(hahmo: BaseCharacter) : DialogueNode = AvaimellinenVastaus(HasFliedKey, FunktioVastaus("Ai hei, sinuthan minä jo tunnenkin. Jatkossa voin lennättää sinua haluamaasi paikkaan. Nyt haluanet tuonne.", kukkoLentanytJoKerran(hahmo)),TavarallinenVastausNimella("scalanmaksaöljy", FunktioVastaus("Moi, kiitos scalanmaksaöljystä. Tykkään siitä tosi paljon. Kiitokseksi lennätin sinut verstaalle. Kun haluat takaisin, puhu vain minulle uudelleen.", oliMaksaOljy(hahmo)), NormiVastaus("Moi. Voin lennättää sinut Ilmarisen luo, mutta haluan ensin scalanmaksaöljyä.\nSe on lempiherkkuani. Etsi se ja tule sitten juttelemaan minulle uudelleen.")))
 class LentavaScalaKukko(alku: Area) extends BaseCharacter("Lentävä Scalakukko", NormiVastaus("temp"), alku):
   //Tämän voisi erittäin todennäköisesti tehdä paremmin mutta en juuri nyt keksi/muista miten se tehtäisiin
   def setup() : BaseCharacter =
     setAloitusDia(lentavaScalaKukkoKeskustelu(this))
     this
+
+//ÖTÖKKÄ//
 
 val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))
 class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelut, sijainti)
@@ -87,6 +93,8 @@ class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelu
 def scalaPuikkoEtsinta() : String = if Player.getPlayerLocation.neighboringAreas.exists(_.containsCharacter("Peeveli")) then "Peeveli on viereisessä huoneessa" else "Peeveliä ei näy"
 
 val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa.", scalaPuikkoEtsinta())
+
+//PEEVELI//
 
 class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   val file = Source.fromFile("src/main/scala/sanasto/suomenSanasto.txt")
