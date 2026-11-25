@@ -97,7 +97,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     file.close()
 
   val sananPituus = 8
-  var peli: GameStateOfficial = GameStateOfficial(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
+  var peli: GameState = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
     println("Peeveli : Kiäh kiäh vastaappa tähän. Jos sinä häviät niin minä syön sinut ja häviät pelin hih hih hiii.")
@@ -106,7 +106,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     println("Arvatut kirjaimet tähän mennessä: " + peli.previousGuesses)
     val arvaus = readLine("Anna arvauksesi (yksi kirjain): ")
     val arvauksiaJaljella = peli.missesAllowed
-    peli = peli.guessLetter(if arvaus.toCharArray.length > 0 then arvaus.toCharArray.apply(0) else ' ')
+    peli = peli.guessLetter(arvaus)
     if arvauksiaJaljella > peli.missesAllowed then println("VÄÄRIN")
     println("Sana nyt: " + peli.visibleWord + "\n")
     Adventure.getAdventure.peeveliSiirtyma()
