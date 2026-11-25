@@ -8,3 +8,4 @@ object CanSeeSecretDoors extends Key
 object Kulho extends Key
 object KultaScala extends Key
 object LabyrinthKey extends Key
+object HasSeenPeeveli extends Key

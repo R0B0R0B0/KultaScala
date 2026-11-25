@@ -71,22 +71,27 @@ class Adventure:
   //setDoors( Vector(Door(),Door(),Door(),Door()) )
   //pohj, itä, etelä, länsi
 
-  val player = Player.getPlayer(koti)
+  val player = Player.setupPlayer(koti)
+
+  val peeveliHuoneet: Vector[Area] = Vector(piha, nPiha, metsa, hautausmaa, puisto, kylatalo, aukio, scalepa, makuuhuone, olohuone, keittio, parveke)
 
   //TAVARAT//
-  
+
+  def peeveliSiirtyma() =
+      val seuraavaSijainti: Area = Random.shuffle(peeveliHuoneet.filterNot(_ == player.location)).head
+      seuraavaSijainti.addCharacter(player.location.removeCharacter("Peeveli").getOrElse(GameCharacter("Ukko",NormiVastaus("Ukggels"),seuraavaSijainti)))
+
   def scalaVeitsiFunktio: String =
     if player.location.containsCharacter("Peeveli") then
-      player.location.removeCharacter("Peeveli")
-      val seuraavaHuone: Vector[Area] = Vector(piha, nPiha, metsa, hautausmaa, puisto, kylatalo, aukio, scalepa, makuuhuone, olohuone, keittio, parveke).filterNot(_ == player.location)
-      val seuraavaSijainti: Area = Random.shuffle(seuraavaHuone).head
-      //seuraavaSijainti.addCharacter(CHARACTER(Peeveli))
+      peeveliSiirtyma()
       "Pääsit Scalaveitsen avulla Peevelin kynsistä. Onnea!\nValittavasti veitsi murtui kamppailussa ja et voi käyttää sitä enää."
     else
       "Huoneessa ei ole Peeveliä, joten on turha käyttää Scalaveistä. Säästä se myöhempiä taisteluita varten."
-  
+
+
+
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
-  tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
+  //tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
   scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
   scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
   polku.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
@@ -102,10 +107,10 @@ class Adventure:
   
   nPiha.addCharacter(Vainamoinen(nPiha))
   hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
-  kylatalo.addCharacter(Peeveli("Peeveli", NormiVastaus("Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu."), kylatalo))
+  kylatalo.addCharacter(Peeveli("Peeveli", NormiVastaus("Hehheh nähdään taas pian..."), kylatalo)) //Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu
   polku.addCharacter(Otokka(polku))
   parveke.addCharacter(LentavaScalaKukko(parveke).setup())
-  verstas.addCharacter(Ilmarinen("Ilmarinen", NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu."), verstas)) //pitää muuttaa 2
+  verstas.addCharacter(Ilmarinen(verstas))
   keittio.addCharacter("Peruna", NormiVastaus("Moi. Tykkään tehdä erilaisia kepposia."))
 
   /** The number of turns that have passed since the start of the game. */
@@ -115,7 +120,7 @@ class Adventure:
 
 
   /** Determines if the adventure is complete, that is, if the player has won. */
-  def isComplete = this.player.location == this.destination && player.has("KultaScala") && player.has("KultaScalan malja")
+  def isComplete = this.player.location == this.destination && player.has("KultaScala")
 
   var peeveliHavitty = false
 

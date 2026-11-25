@@ -7,12 +7,16 @@ import scala.io.Source
 trait BaseCharacter(private val name: String, private var alotusDia: DialogueNode, private var sijainti: Area):
   override def toString = name
   def puhu: String = name + ": " + alotusDia
-  def moveCharacter(suunta: String) =
-    val vanhaSijainti = this.sijainti
+  def moveCharacterTowards(suunta: String) =
     val uusiSijainti = this.sijainti.naapuri(suunta).getOrElse(this.sijainti)
+    moveCharacter(uusiSijainti)
+
+  def moveCharacter(uusiSijainti: Area) =
+    val vanhaSijainti = this.sijainti
     vanhaSijainti.removeCharacter(this.name)
     uusiSijainti.addCharacter(this)
     this.sijainti = uusiSijainti
+
   def getStartingDialogueNode = alotusDia
   def setStartingLocation(location: Area) = sijainti = location
   def location = this.sijainti
@@ -44,31 +48,29 @@ class Vainamoinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends
     else
       name + ": " + alotusDia
 */
-class Ilmarinen(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
-  override def puhu =
-    if Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3") then
+def ilmarinenTakoo() =
       Player.removeItem("avaimen osa 1")
       Player.removeItem("avaimen osa 2")
       Player.removeItem("avaimen osa 3")
       val avain = Item("Avain", "avaa lukitun oven")
       Player.addItem( avain )
-      name + ": " + "Tässä korjattu avain (tavaroissasi). " + alotusDia
-    else if !Player.hasItem("Avain") then
-      name + ": Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."
-    else
-      name + ": " + alotusDia.toString
+
+
+
+val ilmarinenKeskustelut = SilentIfVastaus(if (Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3")) then 0 else if Player.hasItem("Avain") then 1 else 0, Vector(FunktioVastaus("Tässä korjattu avain (tavaroissasi).", ilmarinenTakoo()), NormiVastaus("Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."), NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu.")))
+class Ilmarinen(sijainti: Area) extends BaseCharacter("Ilmarinen", ilmarinenKeskustelut, sijainti)
 
 private def oliMaksaOljy(hahmo: BaseCharacter) =
       Player.addKey(HasFliedKey)
       Player.removeItem("scalanmaksaöljy")
       Player.move("länsi")
-      hahmo.moveCharacter("länsi")
+      hahmo.moveCharacterTowards("länsi")
 private def kukkoLentanytJoKerran(hahmo: BaseCharacter) =
      if hahmo.location == Adventure.getAdventure.parveke then
-        hahmo.moveCharacter("länsi")
+        hahmo.moveCharacterTowards("länsi")
         Player.move("länsi")
      else if hahmo.location == Adventure.getAdventure.verstas then
-        hahmo.moveCharacter("itä")
+        hahmo.moveCharacterTowards("itä")
         Player.move("itä")
 
 
@@ -81,6 +83,10 @@ class LentavaScalaKukko(alku: Area) extends BaseCharacter("Lentävä Scalakukko"
 
 val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))
 class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelut, sijainti)
+
+def scalaPuikkoEtsinta() : String = if Player.getPlayerLocation.neighboringAreas.exists(_.containsCharacter("Peeveli")) then "Peeveli on viereisessä huoneessa" else "Peeveliä ei näy"
+
+val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa.", scalaPuikkoEtsinta())
 
 class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends BaseCharacter(name, alotusDia, sijainti):
   val file = Source.fromFile("src/main/scala/sanasto/suomenSanasto.txt")
@@ -96,14 +102,24 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
   var peli = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
+    println("Kiäh kiäh vastaappa tähän. Jos sinä häviät niin minä syön sinut ja häviät pelin hih hih hiii.")
     println("Näkyvä sana tähän mennessä: " + peli.visibleWord)
     println("Arvauksia jäljellä: " + peli.missesAllowed)
     println("Arvatut kirjaimet tähän mennessä: " + peli.previousGuesses)
     val arvaus = readLine("Anna arvauksesi (yksi kirjain): ")
+    val arvauksiaJaljella = peli.missesAllowed
     peli = peli.guessLetter(arvaus)
+    if arvauksiaJaljella > peli.missesAllowed then println("VÄÄRIN")
     println("Sana nyt: " + peli.visibleWord)
+    Adventure.getAdventure.peeveliSiirtyma()
     if peli.isLost then
       Adventure.getAdventure.peeveliHavitty = true
+    else if !Player.hasKey(HasSeenPeeveli) then
+      Player.addItem(scalaPuikko)
+      Player.addKey(HasSeenPeeveli)
     ""
+
+
+
 end Peeveli
 

@@ -51,3 +51,5 @@ class KeyVastaus(teksti: String, key: Key, seuraava: Option[DialogueNode] = None
 class Kysymys(question : String ,whichOne: String => Int, val vaihtoehdot :Vector[DialogueNode]) extends DialogueNode(QuestionDialogueNode, question, None):
   override def nextNode(context: String): Option[DialogueNode] = Some(vaihtoehdot(whichOne(context)))
 
+class SilentIfVastaus(whichOne: => Int, val vaihtoehdot :Vector[DialogueNode]) extends DialogueNode(SilentDialogueNode, "", None):
+  override def nextNode(context: String): Option[DialogueNode] = Some(vaihtoehdot(whichOne))

@@ -11,7 +11,7 @@ class Labyrinth(val depth: Int) extends Area("Labyrinttisali", "Olet koleassa ja
     LabyrinthInBetweenArea.setDoor("alkuun", Door(startingArea))
     this.setDoorsOfLabyrinth(createDoors(startingArea, endingArea))
 
-    if depth == 3 then this.addCharacter(Labyrinth.Talvi)
+    if depth ==  4 then this.addCharacter(Labyrinth.Talvi)
     this
 
   def createDoors(startingArea: Area, endingArea: Area): Vector[Door] =
@@ -22,7 +22,7 @@ class Labyrinth(val depth: Int) extends Area("Labyrinttisali", "Olet koleassa ja
 
 
 object Labyrinth:
-  val LabyrinthInBetweenArea = BaseArea("Jossain labyrintissa","Olet menettänyt suuntavaistosi")
+  val LabyrinthInBetweenArea = BaseArea("Jossain labyrintissa ","Olet menettänyt suuntavaistosi etkä tiedä enää minne mennä. Ainut tapa edetä on seurata jälkiäsi alkuun.")
   val WrongDoor = Door(LabyrinthInBetweenArea, LabyrinthMysteriousDoor)
-  val Talvi = GameCharacter("Talvi", NormiVastaus("Hyvää päivää. Ethän häiritse minua, olen lepäämässä."), EmptyDoor.area)
+  val Talvi = GameCharacter("Talvi", KeyVastaus("Oletko eksynyt? Voin auttaa. Ethän häiritse minua sen enempää, olen lepäämässä. (Voit nyt nähdä oikean reitin labyrintissa)", LabyrinthKey), EmptyDoor.area)
 

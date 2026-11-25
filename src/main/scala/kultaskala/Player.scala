@@ -1,5 +1,7 @@
 package kultaskala
 
+import kultaskala.Player.removeItem
+
 import scala.collection.mutable
 import scala.collection.mutable.Map
 import scala.io.StdIn.*
@@ -50,6 +52,7 @@ class Player:
     val itemName = nimi.toLowerCase
     if has(itemName) then
       items(itemName).onItemDrop()
+      items(itemName).onItemDrop()
       location.addItem(items(itemName))
       items.remove(itemName)
       s"Tiputat esineen ${itemName}."
@@ -66,9 +69,19 @@ class Player:
   def get(nimi: String) : String =
     val itemName = nimi.toLowerCase
     if location.containsItem(itemName) then
-      items.addOne(itemName -> location.removeItem(itemName)
-        .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
-      "Otat esineen " + nimi + "."
+      if itemName == "kultascala" then
+        if has("KultaScalan malja") then
+          items.addOne(itemName -> location.removeItem(itemName)
+          .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
+          items.remove("kultascalan malja")
+          s"Laitoit KultaScalan maljaan. Nyt voitte lähteä yhdessä kotiin!"
+        else
+          s"Sinulla ei ole mitään mihin KultaScalan voisi laittaa."
+      else
+        items.addOne(itemName -> location.removeItem(itemName)
+          .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
+        items(itemName).onItemPickup()
+        "Otat esineen " + nimi + "."
     else
       "Huoneessa ei ole esinettä " + nimi + "."
 
@@ -125,13 +138,15 @@ object Player:
   def removeKey(key: Key): Option[Key] = Some(player.keys.remove(player.keys.indexOf(key)))
 
   def hasItem(itemName: String): Boolean = player.items.contains(itemName)
-  def addItem(item: Item) = player.items.addOne(item.name -> item)
+  def addItem(item: BaseItem) = player.items.addOne(item.name -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
   def move(suunta: String) = 
     player.currentLocation = player.location.naapuri(suunta).getOrElse(player.currentLocation)
   
   //Should only be called once.
-  def getPlayer(startingPosition: Area) : Player =
+  def setupPlayer(startingPosition: Area) : Player =
     player.setStartingArea(startingPosition)
     player
+
+  def getPlayerLocation: Area = player.location

@@ -21,10 +21,12 @@ trait Area(var name: String, var description: String):
   /** Returns the area that can be reached from this area by moving in the given direction. The result
     * is returned in an `Option`; `None` is returned if there is no exit in the given direction. */
   def neighbor(direction: String) : Option[Area] =
-    doors.get(direction) match {
-      case Some(door) => Door.checkDoorArea(door)
-      case None => None
-    }
+    if this.containsCharacter("Peeveli") then None
+    else
+      doors.get(direction) match {
+        case Some(door) => Door.checkDoorArea(door)
+        case None => None
+      }
 
   def naapuri(direction: String) : Option[Area] =
     doors.get(direction).map(_.area)
@@ -34,6 +36,9 @@ trait Area(var name: String, var description: String):
       this.doors.values.map(_.area.name.toLowerCase).mkString(", ")
     else
       "Ympärilläsi ei ole ainuttakaan huonetta."
+
+  def neighboringAreas: Vector[Area] =
+    doors.map((a,b) => b.area).toVector
 
   /** Adds an exit from this area to the given area. The neighboring area is reached by moving in
     * the specified direction from this area. */
@@ -61,7 +66,7 @@ trait Area(var name: String, var description: String):
      doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
 
   def setDoorsOfLabyrinth(newDoors: Vector[Door]) : Unit =
-    val directions : Vector[String] = Vector("pohjoinen","itä","etelä","takaisin")
+    val directions : Vector[String] = Vector("pohjoinen","länsi","etelä","takaisin")
      doors ++= directions.zip(newDoors).filter((a,b) => b != EmptyDoor)
 
   def addItem(item: BaseItem) : Unit =
@@ -94,7 +99,7 @@ trait Area(var name: String, var description: String):
     * value has the form "DESCRIPTION\nYou see here: ITEMS SEPARATED BY SPACES\n\nExits available:
     * DIRECTIONS SEPARATED BY SPACES". The items and directions are listed in an arbitrary order. */
   def fullDescription: String =
-    def usableDoors = this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).map((a,b) => Door.addDoorMarkings(a,b))
+    def usableDoors = if this.containsCharacter("Peeveli") then Vector("Peeveli on huonessa, et voi poistua ennen kuin puhut hänelle") else this.doors.filter((a,b) => Door.checkDoorArea(b).isDefined).map((a,b) => Door.addDoorMarkings(a,b))
     val exitList = "\nMahdolliset reitit: " + usableDoors.mkString(", ")
     if items.isEmpty && characters.isEmpty then
       this.description + exitList
