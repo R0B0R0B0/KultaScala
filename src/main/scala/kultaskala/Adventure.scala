@@ -34,7 +34,7 @@ class Adventure:
   private val nPiha       = BaseArea("Naapurin piha", "Olet naapurisi talon edessä hänen pihallaan. Piha näyttää vähän ylikasvaneelta, koska naapurisi on ollut\npitkällä lomamatkalla eikä siten joutanut hoitamaan pihaansa. Heti naapurisi talosta länteen alkaa sankka metsä.")
   private val metsa       = BaseArea("Metsä", "Olet sankassa metsässä. Metsä on vanha ja sammaleen peittämä. Kylillä kulkee juoruja,\nettä metsä piilottelee jotain salaperäistä sisällään. Kauempana lännessä näyttäisi olevan joitain kivipinoja.")
   private val hautausmaa  = BaseArea("Hautausmaa", "Olet kylän hautausmaalla. On hiljaista ja rauhallista. Vanhat sammalpeitteiset hautakivet seisovat ylväinä pystyssä.")
-  private val puisto      = BaseArea("Puistoalue", "Olet kylän puistossa. Täällä ihmiset käyvät virkistäytymissä ja lenkittämässä koiriaan. Puistossa on jäätelökoju, joka on näin kesästä kiireinen.\nPohjoisessa näkyy myös lampi, joka kuuluu puistoon. Ennen sitä on tiellä kuitenkin jymerä metalliportti kutemisajan rauhoittamiseksi.")
+  private val puisto      = BaseArea("Puistoalue", "Olet kylän puistossa. Täällä ihmiset käyvät virkistäytymissä ja lenkittämässä koiriaan. Puistossa on jäätelökoju, joka on näin kesästä kiireinen.\nPohjoisessa näkyy myös lampi, joka kuuluu puistoon. Ennen sitä on tiellä kuitenkin jymerä metalliportti kutemisajan rauhoittamiseksi.\nPortissa on lukko. Ehkä jos sinulla olisi avain, pääsisit siitä läpi?")
   private val kylatalo    = BaseArea("Kylätalo", "Olet kyläntalon edustalla. Tämä on kylä tärkein rakennus, jossa järjestetään niin tapahtumia kuin äänestetään vaaleissa.")
   private val aukio       = BaseArea("Keskusaukio", "Olet kylän keskusaukealla, josta näet monet kylän rakennukset. Takanasi on leipomo, joka tuoksuu taivaalliselta \nja sivullasi näet koulun, joka on autio kesäloman vuoksi. Myös oma talosi ja lähikauppasi näkyvät.")
 
@@ -54,28 +54,28 @@ class Adventure:
   olohuone   .setDoors( Vector(Door(nPiha),EmptyDoor,Door(keittio),Door(makuuhuone)) )
   verstas    .setDoors( Vector(EmptyDoor,Door(parveke, FlyingDoor),EmptyDoor,EmptyDoor) ) //mahdExtra(länsi) = ???
 
-  piha         .setDoors( Vector(Door(kylatalo, SecretDoor),Door(aukio),Door(koti),Door(nPiha)) )
-  nPiha        .setDoors( Vector(Door(puisto, SecretDoor),Door(piha),Door(olohuone),Door(metsa)) )
-  metsa        .setDoors( Vector(Door(hautausmaa),EmptyDoor,Door(nPiha),Door(labyrintti)) )
-  hautausmaa   .setDoors( Vector(EmptyDoor,Door(puisto),Door(piha, SecretDoor),Door(metsa)) )
-  puisto       .setDoors( Vector(Door(lammikko, LockedDoor),Door(kylatalo),Door(aukio, SecretDoor),Door(hautausmaa)) )
-  kylatalo     .setDoors( Vector(EmptyDoor,Door(scalepa),Door(aukio),Door(puisto)) )
-  aukio        .setDoors( Vector(Door(kylatalo),Door(scalepa),EmptyDoor,Door(piha)) )
-  scalepa      .setDoors( Vector(Door(kylatalo),EmptyDoor,Door(aukio),EmptyDoor) )
+  piha       .setDoors( Vector(Door(kylatalo, SecretDoor),Door(aukio),Door(koti),Door(nPiha)) )
+  nPiha      .setDoors( Vector(Door(puisto, SecretDoor),Door(piha),Door(olohuone),Door(metsa)) )
+  metsa      .setDoors( Vector(Door(hautausmaa),EmptyDoor,Door(nPiha),Door(labyrintti)) )
+  hautausmaa .setDoors( Vector(EmptyDoor,Door(puisto),Door(piha, SecretDoor),Door(metsa)) )
+  puisto     .setDoors( Vector(Door(lammikko, LockedDoor),Door(kylatalo),Door(aukio, SecretDoor),Door(hautausmaa)) )
+  kylatalo   .setDoors( Vector(EmptyDoor,Door(scalepa),Door(aukio),Door(puisto)) )
+  aukio      .setDoors( Vector(Door(kylatalo),Door(scalepa),EmptyDoor,Door(piha)) )
+  scalepa    .setDoors( Vector(Door(kylatalo),EmptyDoor,Door(aukio),EmptyDoor) )
 
   lammikko   .setDoors( Vector(EmptyDoor,EmptyDoor,Door(puisto),Door(polku)) )
-  polku   .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
+  polku      .setDoors( Vector(EmptyDoor,Door(lammikko),Door(hautausmaa),EmptyDoor) )
 
-  labyrintti.setup(metsa, kaytava1)
+  labyrintti .setup(metsa, kaytava1)
   kaytava1   .setDoors( Vector(EmptyDoor,Door(metsa),EmptyDoor,EmptyDoor) )
 
   //PELAAJAN SIJAINTI//
 
   val player = Player.setupPlayer(koti)
 
-  val peeveliHuoneet: Vector[Area] = Vector(piha, nPiha, metsa, hautausmaa, puisto, kylatalo, aukio, scalepa, makuuhuone, olohuone, keittio, parveke)
-
   //TAVARAT//
+  
+  val peeveliHuoneet: Vector[Area] = Vector(piha, nPiha, metsa, hautausmaa, puisto, kylatalo, aukio, scalepa, makuuhuone, olohuone, keittio, parveke)
 
   def peeveliSiirtyma() =
       val seuraavaSijainti: Area = Random.shuffle(peeveliHuoneet.filterNot(_ == player.location)).head
@@ -90,23 +90,21 @@ class Adventure:
 
 
   def kulhoFunktio : String =
-    if Player.getPlayerLocation.containsItem("kultascala") then
-       Player.addItem(Player.getPlayerLocation.removeItem("kultascala")
+    if Player.getPlayerLocation.containsItem("KultaScala") then
+       Player.addItem(Player.getPlayerLocation.removeItem("KultaScala")
           .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
           s"Laitoit KultaScalan maljaan. Nyt voitte lähteä yhdessä kotiin!"
     else
-      "Et voi käyttää kulhoa mihinkään tässä huoneessa"
+      "Et voi käyttää kulhoa mihinkään tässä huoneessa."
 
 
   koti.addItem(CharacterItem("Viisas kivi", "Viisas kivi on mukanasi kulkeva tiedon lähde. Puhu sille, kun tarvitset neuvoa.", MuuttuvaVastaus(a => s"Ympärilläsi olevat huoneet ovat ${a}.", this.player.location.neighbors), koti)) //2 muuttuvaa
-  //tyhjyys.addItem(KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", ???)) //teep
-  scalepa.addItem(Item("Scalaatti", "Rapoisaa salaattia."))
-  scalepa.addItem(Item("Scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
-  polku.addItem(KayttoItem("Scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
-  keittio.addItem(KayttoItem("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi.", kulhoFunktio))
+  scalepa.addItem(Item("scalaatti", "Rapoisaa salaattia."))
+  scalepa.addItem(Item("scalanmaksaöljy", "Täyteläisen makuista kalanmaksaöljyä. PS. KultaScala autuaan tietämättömänä edelleen polskii iloisesti.\nPPS. KultaScalan serkusta purkissa ei voi välttämättä sanoa samaa."))
+  polku.addItem(KayttoItem("scalaveitsi", "Pelastaa sinut *kerran* Peevelin kynsistä.", scalaVeitsiFunktio))
+  keittio.addItem(KayttoItem("KultaScalan malja", "Tämä on KultaScalan malja. Tarvitset sen, jotta voit saada KultaScalan tulemaan mukaasi (kun löydät KultaScalan, niin käytä maljaa).", kulhoFunktio))
   scalepa.addItem(Item("avaimen osa 1", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   kaytava1.addItem(Item("avaimen osa 2", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
-  makuuhuone.addItem(Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen."))
   lammikko.addItem(CharacterItem("KultaScala", "Oma tärkeä kultakalasi KultaScala!", NormiVastaus("Ai moi! Lähdin seikkailulle"), lammikko))
   
   //HAHMOT//
@@ -114,7 +112,7 @@ class Adventure:
   nPiha.addCharacter(Vainamoinen(nPiha))
   hautausmaa.addCharacter("ChatGPT", MuuttuvaVastaus(a => s"Hei! Mitä ohjelmassa on tänään? Tässä on kattava listaus erilaisista aiheista, jotka huokuvat *ajankohtaisuutta ja isoja muutoksia*: 'kivet', 'sää' ja 'tyhjyys'.\nKultaScala on suunnassa $a. Voinko auttaa jossain muussa?", Random.shuffle(Vector("pohjoinen", "etelä", "itä", "länsi")).head))
   metsa.addCharacter(Peeveli("Peeveli", NormiVastaus("Hehheh nähdään taas pian..."), metsa)) //Olen kehittänyt ilmiömäisen pelin. En tiedä oletko kuullut siitä aikaisemmin, mutta sen nimi on Peeveli ja se toimii vähän kuin hirsipuu
-  polku.addCharacter(Otokka(polku))
+  hautausmaa.addCharacter(Otokka(hautausmaa))
   parveke.addCharacter(LentavaScalaKukko(parveke).setup())
   verstas.addCharacter(Ilmarinen(verstas))
   keittio.addCharacter("Peruna", NormiVastaus("Moi. Tykkään tehdä erilaisia kepposia."))
@@ -127,7 +125,7 @@ class Adventure:
   val timeLimit = 80
 
   /** Determines if the adventure is complete, that is, if the player has won. */
-  def isComplete = this.player.location == this.destination && player.has("kultascala")
+  def isComplete = this.player.location == this.destination && player.has("KultaScala")
 
   var peeveliHavitty = false
 
@@ -140,14 +138,14 @@ class Adventure:
   /** Returns a message that is to be displayed to the player at the end of the game. The message
     * will be different depending on whether the player has completed their quest. */
   def goodbyeMessage =
-    "-----\n" +
+    "-----\n\n" +
       (if this.isComplete then
         "Vihdoin kotona... ja löysit KultaScalan! Onnea!"
       else if this.peeveliHavitty then
         "Voi ei! Peeveli voitti sinut.\nPeli on ohi!"
       else  // game over due to player quitting
         "Luovuttaja!")
-      + "-----"
+      + "\n\n-----"
 
 
   /** Plays a turn by executing the given in-game command, such as “go west”. Returns a textual

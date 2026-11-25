@@ -11,7 +11,7 @@ class Labyrinth(val depth: Int) extends Area("Labyrinttisali", "Olet koleassa ja
     LabyrinthInBetweenArea.setDoor("alkuun", Door(startingArea))
     this.setDoorsOfLabyrinth(createDoors(startingArea, endingArea))
 
-    if depth ==  4 then this.addCharacter(Labyrinth.Talvi)
+    if depth == 3 then this.addCharacter(Labyrinth.Talvi)
     this
 
   def createDoors(startingArea: Area, endingArea: Area): Vector[Door] =

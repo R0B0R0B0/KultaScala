@@ -29,7 +29,7 @@ object Door:
         case NormalDoor => suunta
         case FlyingDoor => ""
         case SecretDoor => s"(${suunta})"
-        case LockedDoor => s"|${suunta}|"
+        case LockedDoor => s"[${suunta}]"
         case LabyrinthCorrectDoor => if Player.hasKey(LabyrinthKey) then s"*${suunta}*" else suunta
         case default => suunta
        

@@ -33,7 +33,9 @@ trait Area(var name: String, var description: String):
   
   def neighbors: String =
     if this.doors.nonEmpty then
-      this.doors.values.map(_.area.name.toLowerCase).mkString(", ")
+      val vaaratOviTyypit = Vector(SecretDoor, LabyrinthMysteriousDoor, FlyingDoor)
+      val oviSuuntaVektori = this.doors.values.zip(this.doors.keys).filterNot( (ovi, suunta) => vaaratOviTyypit.contains(ovi.doorType) )
+      oviSuuntaVektori.map( (ovi, suunta) => ovi.area.name.toLowerCase + " (" + suunta + ")" ).mkString(", ")
     else
       "Ympärilläsi ei ole ainuttakaan huonetta."
 

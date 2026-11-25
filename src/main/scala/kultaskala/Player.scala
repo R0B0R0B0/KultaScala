@@ -69,7 +69,7 @@ class Player:
   def get(nimi: String) : String =
     val itemName = nimi.toLowerCase
     if location.containsItem(itemName) then
-       if itemName == "kultascala" then "Et voi ottaa kultascalaa käsilläsi"
+       if itemName == "kultascala" then "Et voi ottaa kultascalaa käsilläsi."
        else
           items.addOne(itemName -> location.removeItem(itemName)
             .getOrElse(Item("Salainen virhe banaani","Violetti ja musta")))
@@ -84,8 +84,8 @@ class Player:
     else
       "Sinulla ei ole mitään mukana tällä hetkellä."
 
-  def has(item: String): Boolean =
-    val itemName = item.toLowerCase
+  def has(nimi: String): Boolean =
+    val itemName = nimi.toLowerCase
     items.contains(itemName)
 
   //ei ihan parhaalla tavalla toteutettu tällähetkellä
@@ -134,7 +134,7 @@ object Player:
   def hasItem(itemName: String): Boolean = player.items.contains(itemName)
   def addItem(item: BaseItem) =
     item.onItemPickup()
-    player.items.addOne(item.name -> item)
+    player.items.addOne(item.name.toLowerCase -> item)
   def removeItem(itemName: String) = player.items.remove(itemName)
 
   def move(suunta: String) = 

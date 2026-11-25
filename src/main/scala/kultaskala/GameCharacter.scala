@@ -42,7 +42,7 @@ def ilmarinenTakoo() =
       val avain = KeyItem("Avain", "avaa lukitun oven", DoorKey)
       Player.addItem( avain )
 
-val ilmarinenKeskustelut = SilentIfVastaus(if (Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3")) then 0 else if Player.hasItem("Avain") then 1 else 0, Vector(FunktioVastaus("Tässä korjattu avain (tavaroissasi).", ilmarinenTakoo()), NormiVastaus("Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."), NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu.")))
+val ilmarinenKeskustelut = SilentIfVastaus(if (Player.hasItem("avaimen osa 1") && Player.hasItem("avaimen osa 2") && Player.hasItem("avaimen osa 3")) then 0 else if Player.hasItem("Avain") then 1 else 2, Vector(FunktioVastaus("Tässä korjattu avain (tavaroissasi).", ilmarinenTakoo()), NormiVastaus("Hei, olen Ilmarinen. Voin korjata avaimen, jos tuot kaikki osat minulle tänne verstaalle."), NormiVastaus("Terveppä terve. Me ollaankin jo tavattu ja avaimesi sait. Meneppäs siitä häiritsemästä. Työt kutsuu.")))
 class Ilmarinen(sijainti: Area) extends BaseCharacter("Ilmarinen", ilmarinenKeskustelut, sijainti)
 
 //LENTÄVÄ SCALAKUKKO//
@@ -69,12 +69,20 @@ class LentavaScalaKukko(alku: Area) extends BaseCharacter("Lentävä Scalakukko"
 
 //ÖTÖKKÄ//
 
-val otokkaKeskustelut = Kysymys("höpötihöpöti?", (a => if a == "höpötihöpöti" then 0 else 1), Vector(NormiVastaus("höpötihöpöti (tykkään scalaatista btw)"),NormiVastaus("höpötihöpöti(et vastannut höpötihöpöti :c)")))
+def otokkaAntaa() =
+      Player.removeItem("scalaatti")
+      val avainOsa = Item("avaimen osa 3", "Kerää kaikki kolme osaa ja yhdistä ne saadakseksi tarvitsemasi avaimen.")
+      Player.addItem( avainOsa )
+
+val otokkaPerusKysymys = Kysymys("Höpötihöpöti?", (a => if a == "Höpötihöpöti" then 0 else 1), Vector(NormiVastaus("Höpötihöpöti (= Tykkään scalaatista :).)"),NormiVastaus("Höpötihöpöti (= Et vastannut 'Höpötihöpöti' :c)")))
+val otokkaKeskustelut = SilentIfVastaus(if Player.hasItem("scalaatti") then 0 else if Player.hasItem("avaimen osa 3") then 2 else 1, Vector(FunktioVastaus("Höpötihöpöti (= Tässä jokin osa minkä olen löytänyt täältä hautausmaalta, kun kuljeskelin ympäri ämpäri.)", otokkaAntaa()), NormiVastaus("Höpötihöpöti (= Moi, olen Ötökkä. Mä voin antaa sulle jotain kiinnostavaa, jos annat mulle scalaattia. Scalaatti on niiiin hyvää.)"), otokkaPerusKysymys))
 class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelut, sijainti)
+
+//SCALAPUIKKO//
 
 def scalaPuikkoEtsinta() : String = if Player.getPlayerLocation.neighboringAreas.exists(_.containsCharacter("Peeveli")) then "Peeveli on viereisessä huoneessa" else "Peeveliä ei näy"
 
-val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa.", scalaPuikkoEtsinta())
+val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", scalaPuikkoEtsinta())
 
 //PEEVELI//
 
@@ -84,7 +92,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
   try
     var valiVektori = Vector[String]()
     file.getLines().foreach(n => valiVektori = valiVektori :+ n)
-    vocabulary = valiVektori.groupBy(_.length)
+    vocabulary = valiVektori.map(_.toUpperCase).groupBy(_.length)
   finally
     file.close()
 
@@ -92,7 +100,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
   var peli: GameStateOfficial = GameStateOfficial(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
-    println("Kiäh kiäh vastaappa tähän. Jos sinä häviät niin minä syön sinut ja häviät pelin hih hih hiii.")
+    println("Peeveli : Kiäh kiäh vastaappa tähän. Jos sinä häviät niin minä syön sinut ja häviät pelin hih hih hiii.")
     println("Näkyvä sana tähän mennessä: " + peli.visibleWord)
     println("Arvauksia jäljellä: " + peli.missesAllowed)
     println("Arvatut kirjaimet tähän mennessä: " + peli.previousGuesses)
@@ -100,7 +108,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
     val arvauksiaJaljella = peli.missesAllowed
     peli = peli.guessLetter(if arvaus.toCharArray.length > 0 then arvaus.toCharArray.apply(0) else ' ')
     if arvauksiaJaljella > peli.missesAllowed then println("VÄÄRIN")
-    println("Sana nyt: " + peli.visibleWord)
+    println("Sana nyt: " + peli.visibleWord + "\n")
     Adventure.getAdventure.peeveliSiirtyma()
     if peli.isLost then
       Adventure.getAdventure.peeveliHavitty = true
