@@ -16,9 +16,9 @@ class KeyItem(name: String, description: String, val key: Key) extends BaseItem(
   override def onItemDrop(): Unit = Player.removeKey(key)
 end KeyItem
 
-class KayttoItem(name: String, description: String, kayttoFunktio: => String) extends BaseItem(name, description):
+class KayttoItem(name: String, description: String, kayttoFunktio: => String, kertakayttoinen: Boolean = true) extends BaseItem(name, description):
   override def use: String =
-    Player.removeItem(this.name.toLowerCase)
+    if kertakayttoinen then Player.removeItem(this.name.toLowerCase)
     kayttoFunktio
 
 class CharacterItem(newName : String, description: String, dialogueNode: DialogueNode, location: Area) extends BaseCharacter(newName, dialogueNode, location), BaseItem(newName, description):

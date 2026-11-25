@@ -82,7 +82,7 @@ class Otokka(sijainti: Area) extends BaseCharacter("Ötökkä", otokkaKeskustelu
 
 def scalaPuikkoEtsinta() : String = if Player.getPlayerLocation.neighboringAreas.exists(_.containsCharacter("Peeveli")) then "Peeveli on viereisessä huoneessa" else "Peeveliä ei näy"
 
-val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", scalaPuikkoEtsinta())
+val scalaPuikko = KayttoItem("Scalapuikko", "Kertoo onko Peeveli viereisessäsi huoneessa. Ei sovellu syötäväksi, toivottavasti otit omat eväät mukaan.", scalaPuikkoEtsinta(), false)
 
 //PEEVELI//
 
@@ -96,7 +96,7 @@ class Peeveli(name: String, alotusDia: DialogueNode, sijainti: Area) extends Bas
   finally
     file.close()
 
-  val sananPituus = 8
+  val sananPituus = 10
   var peli: GameState = GameState(5, "", Unrevealed.toString * sananPituus, vocabulary(sananPituus)) //vocabulary(sananPituus)
 
   override def puhu =
