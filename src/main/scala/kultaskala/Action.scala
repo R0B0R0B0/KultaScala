@@ -16,28 +16,17 @@ class Action(input: String):
     * wrapper; if the command was not recognized, `None` is returned. */
   def execute(actor: Player): Option[String] =
     this.verb match
-      case "go"        => Some(actor.go(this.modifiers))
-      case "rest"      => Some(actor.rest())
-      case "quit"      => Some(actor.quit())
-      case "ååå"       => Some("The å tastes yummy.")
-      case "get"       => Some(actor.get(modifiers))
-      case "drop"      => Some(actor.drop(modifiers))
-      case "inventory" => Some(actor.inventory)
-      case "examine"   => Some(actor.examine(modifiers))
-      case "speak"     => Some(actor.puhu(modifiers))
-      case "help"      => Some(actor.help)
-      case "use"       => Some(actor.use(modifiers))
-
-      case "mene"      => Some(actor.go(this.modifiers))
-      case "lepää"     => Some(actor.rest())
-      case "lopeta"    => Some(actor.quit())
-      case "ota"       => Some(actor.get(modifiers))
-      case "pudota"    => Some(actor.drop(modifiers))
-      case "tavarat"   => Some(actor.inventory)
-      case "tutki"     => Some(actor.examine(modifiers))
-      case "puhu"      => Some(actor.puhu(modifiers))
-      case "apua"      => Some(actor.help)
-      case "käytä"     => Some(actor.use(modifiers))
+      case "go"        | "mene"    => Some(actor.go(this.modifiers))
+      case "rest"      | "lepää"   => Some(actor.rest())
+      case "quit"      | "lopeta"  => Some(actor.quit())
+      case "ååå"                   => Some("The å tastes yummy.")
+      case "get"       | "ota"     => Some(actor.get(modifiers))
+      case "drop"      | "pudota"  => Some(actor.drop(modifiers))
+      case "inventory" | "tavarat" => Some(actor.inventory)
+      case "examine"   | "tutki"   => Some(actor.examine(modifiers))
+      case "speak"     | "puhu"    => Some(actor.puhu(modifiers))
+      case "help"      | "apua"    => Some(actor.help)
+      case "use"       | "käytä"   => Some(actor.use(modifiers))
 
       case other       => None
   end execute

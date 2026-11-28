@@ -53,7 +53,7 @@ private class TextUI(val game: Adventure):
     val turnReport = this.game.playTurn(command)
     //Tämä ei todellakaan ole hyvä, mutta menköön nyt - tämä ei anna virheitä, jos kirjottaa väärin muuttujan :(( -> jos ehtii nii fiksaa
     //rikkoo asioit joten pakko fiksaa
-    if command.takeWhile( _ != ' ' ).trim.toLowerCase == "puhu" then
+    if command.takeWhile( _ != ' ' ).trim.toLowerCase == "puhu" || command.takeWhile( _ != ' ' ).trim.toLowerCase == "speak" then
       if !game.hasDialogue then println("Huoneessa ei ole ketään sen nimistä, jolle voisit puhua.")
       while game.hasDialogue do
         val node = game.currentDialogueNode.getOrElse(NormiVastaus("virhe #213456"))
